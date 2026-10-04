@@ -15,14 +15,6 @@ export const auth = betterAuth({
     },
   },
 
-  user: {
-    additionalFields: {
-      plan: {
-        planType: "string",
-      },
-    },
-  },
-
   databaseHooks: {
     user: {
       create: {
@@ -56,8 +48,8 @@ export const auth = betterAuth({
                 },
               });
 
-              // set default price plan for the new user (FREE plan)
-              await tx.pricePlan.create({
+              // set default subscription plan for the new user (FREE plan)
+              await tx.subscription.create({
                 data: {
                   userId: user.id,
                   planType: "FREE",

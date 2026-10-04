@@ -94,13 +94,14 @@ model Subscription{
  id String @id @default(uuid())
  userId String @unique
  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+ status SubscriptionStatus @default(ACTIVE)
  planType PricePlanType @default(FREE)
  createdAt DateTime @default(now())
  expiredAt DateTime?
  updatedAt DateTime @updatedAt
 
   @@index([userId])
-  @@map("price_plan")
+  @@map("subscription")
 }
 
 model ENVStore{

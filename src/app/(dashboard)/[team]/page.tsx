@@ -7,13 +7,11 @@ import React from "react";
 import NewProjectSheet from "./_features/NewProjectSheet";
 import { getAllProjects } from "@/app/_actions/project.action";
 import { Card } from "@/components/ui/card";
-
 const page = async ({ params }: { params: Promise<{ team: string }> }) => {
   let data = await params;
   // console.log("Team", data);
   const projects = await getAllProjects(data.team);
   // console.log(projects);
-
   return (
     <main className=" py-3 px-6">
       <section className=" flex items-start justify-between">

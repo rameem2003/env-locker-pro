@@ -12,12 +12,18 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { othersTeamsList, userTeams } from "@/app/_actions/team.action";
+import CurrentPlan from "./current-plan";
+import { checkSubscription } from "@/app/_actions/subscription.action";
 
 export async function AppSidebar({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
   const teamsDataPromise = userTeams();
   const othersTeamsPromise = othersTeamsList();
+
+  // subscription status
+  let subscription = await checkSubscription();
+  // console.log(subscription);
 
   // console.log("others team", othersTeams);
   return (
@@ -33,6 +39,7 @@ export async function AppSidebar({
         <NavProjects />
       </SidebarContent>
       <SidebarFooter>
+        <CurrentPlan data={subscription} />
         <NavUser />
       </SidebarFooter>
       <SidebarRail />

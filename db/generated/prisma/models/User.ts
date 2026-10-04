@@ -202,7 +202,7 @@ export type UserWhereInput = {
   accounts?: Prisma.AccountListRelationFilter
   teams?: Prisma.TeamListRelationFilter
   members?: Prisma.TeamMemberListRelationFilter
-  plan?: Prisma.XOR<Prisma.PricePlanNullableScalarRelationFilter, Prisma.PricePlanWhereInput> | null
+  plan?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -217,7 +217,7 @@ export type UserOrderByWithRelationInput = {
   accounts?: Prisma.AccountOrderByRelationAggregateInput
   teams?: Prisma.TeamOrderByRelationAggregateInput
   members?: Prisma.TeamMemberOrderByRelationAggregateInput
-  plan?: Prisma.PricePlanOrderByWithRelationInput
+  plan?: Prisma.SubscriptionOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -235,7 +235,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   accounts?: Prisma.AccountListRelationFilter
   teams?: Prisma.TeamListRelationFilter
   members?: Prisma.TeamMemberListRelationFilter
-  plan?: Prisma.XOR<Prisma.PricePlanNullableScalarRelationFilter, Prisma.PricePlanWhereInput> | null
+  plan?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -276,7 +276,7 @@ export type UserCreateInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   teams?: Prisma.TeamCreateNestedManyWithoutUserInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -291,7 +291,7 @@ export type UserUncheckedCreateInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutUserInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanUncheckedCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -306,7 +306,7 @@ export type UserUpdateInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   teams?: Prisma.TeamUpdateManyWithoutUserNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -321,7 +321,7 @@ export type UserUncheckedUpdateInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutUserNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUncheckedUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -486,7 +486,7 @@ export type UserCreateWithoutTeamsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeamsInput = {
@@ -500,7 +500,7 @@ export type UserUncheckedCreateWithoutTeamsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanUncheckedCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeamsInput = {
@@ -530,7 +530,7 @@ export type UserUpdateWithoutTeamsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamsInput = {
@@ -544,7 +544,7 @@ export type UserUncheckedUpdateWithoutTeamsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUncheckedUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMembersInput = {
@@ -558,7 +558,7 @@ export type UserCreateWithoutMembersInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   teams?: Prisma.TeamCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMembersInput = {
@@ -572,7 +572,7 @@ export type UserUncheckedCreateWithoutMembersInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanUncheckedCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMembersInput = {
@@ -602,7 +602,7 @@ export type UserUpdateWithoutMembersInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   teams?: Prisma.TeamUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembersInput = {
@@ -616,7 +616,7 @@ export type UserUncheckedUpdateWithoutMembersInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUncheckedUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPlanInput = {
@@ -702,7 +702,7 @@ export type UserCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   teams?: Prisma.TeamCreateNestedManyWithoutUserInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -716,7 +716,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutUserInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanUncheckedCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -746,7 +746,7 @@ export type UserUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   teams?: Prisma.TeamUpdateManyWithoutUserNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -760,7 +760,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutUserNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUncheckedUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -774,7 +774,7 @@ export type UserCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   teams?: Prisma.TeamCreateNestedManyWithoutUserInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -788,7 +788,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutUserInput
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
-  plan?: Prisma.PricePlanUncheckedCreateNestedOneWithoutUserInput
+  plan?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -818,7 +818,7 @@ export type UserUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   teams?: Prisma.TeamUpdateManyWithoutUserNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -832,7 +832,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   teams?: Prisma.TeamUncheckedUpdateManyWithoutUserNestedInput
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
-  plan?: Prisma.PricePlanUncheckedUpdateOneWithoutUserNestedInput
+  plan?: Prisma.SubscriptionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -958,7 +958,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     accounts: Prisma.$AccountPayload<ExtArgs>[]
     teams: Prisma.$TeamPayload<ExtArgs>[]
     members: Prisma.$TeamMemberPayload<ExtArgs>[]
-    plan: Prisma.$PricePlanPayload<ExtArgs> | null
+    plan: Prisma.$SubscriptionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1366,7 +1366,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teams<T extends Prisma.User$teamsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teamsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   members<T extends Prisma.User$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  plan<T extends Prisma.User$planArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$planArgs<ExtArgs>>): Prisma.Prisma__PricePlanClient<runtime.Types.Result.GetResult<Prisma.$PricePlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  plan<T extends Prisma.User$planArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$planArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1896,18 +1896,18 @@ export type User$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
  */
 export type User$planArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the PricePlan
+   * Select specific fields to fetch from the Subscription
    */
-  select?: Prisma.PricePlanSelect<ExtArgs> | null
+  select?: Prisma.SubscriptionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the PricePlan
+   * Omit specific fields from the Subscription
    */
-  omit?: Prisma.PricePlanOmit<ExtArgs> | null
+  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.PricePlanInclude<ExtArgs> | null
-  where?: Prisma.PricePlanWhereInput
+  include?: Prisma.SubscriptionInclude<ExtArgs> | null
+  where?: Prisma.SubscriptionWhereInput
 }
 
 /**

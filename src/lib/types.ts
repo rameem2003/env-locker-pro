@@ -33,3 +33,13 @@ export interface TeamMemberType {
     emailVerified: boolean;
   };
 }
+
+export interface SubscriptionType {
+  id: string;
+  userId: string;
+  planType: "FREE" | "PRO" | "ENTERPRISE";
+  status: "ACTIVE" | "CANCELED" | "EXPIRED" | "PAST_DUE";
+  createdAt: Date;
+  expiredAt: Date | null;
+  updatedAt: Date;
+}

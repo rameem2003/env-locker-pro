@@ -38,10 +38,10 @@ export type TeamMember = Prisma.TeamMemberModel
  */
 export type Project = Prisma.ProjectModel
 /**
- * Model PricePlan
+ * Model Subscription
  * 
  */
-export type PricePlan = Prisma.PricePlanModel
+export type Subscription = Prisma.SubscriptionModel
 /**
  * Model ENVStore
  * 

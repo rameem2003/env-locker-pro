@@ -32,3 +32,13 @@ export const PricePlanType = {
 } as const
 
 export type PricePlanType = (typeof PricePlanType)[keyof typeof PricePlanType]
+
+
+export const SubscriptionStatus = {
+  ACTIVE: 'ACTIVE',
+  CANCELED: 'CANCELED',
+  EXPIRED: 'EXPIRED',
+  PAST_DUE: 'PAST_DUE'
+} as const
+
+export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus]

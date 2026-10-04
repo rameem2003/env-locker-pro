@@ -55,7 +55,7 @@ export const ModelName = {
   Team: 'Team',
   TeamMember: 'TeamMember',
   Project: 'Project',
-  PricePlan: 'PricePlan',
+  Subscription: 'Subscription',
   ENVStore: 'ENVStore',
   Session: 'Session',
   Account: 'Account',
@@ -128,16 +128,17 @@ export const ProjectScalarFieldEnum = {
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
 
 
-export const PricePlanScalarFieldEnum = {
+export const SubscriptionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  status: 'status',
   planType: 'planType',
   createdAt: 'createdAt',
   expiredAt: 'expiredAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type PricePlanScalarFieldEnum = (typeof PricePlanScalarFieldEnum)[keyof typeof PricePlanScalarFieldEnum]
+export type SubscriptionScalarFieldEnum = (typeof SubscriptionScalarFieldEnum)[keyof typeof SubscriptionScalarFieldEnum]
 
 
 export const ENVStoreScalarFieldEnum = {
