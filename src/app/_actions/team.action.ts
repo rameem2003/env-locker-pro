@@ -6,11 +6,40 @@ import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { checkSubscription } from "./subscription.action";
+import { pricePlans } from "@/lib/price-plan";
 
 interface state {
   success: boolean;
   message: string;
 }
+
+export const checkUserTeamPlanSubscription = async () => {
+  // check the subscription plan of the user
+  let plan = await checkSubscription();
+
+  if (plan?.planType == "FREE") {
+    // extract the total limit of teams from the plan
+    const planData = pricePlans.find((d) => d.planType === plan.planType);
+
+    // find the total number of teams the user has
+    let teams = await userTeams();
+
+    if (teams.length >= planData?.freeTeam!) {
+      redirect("/upgrade?reason=team-limit-reached");
+    } else {
+      return {
+        success: true,
+        plan: plan?.planType || "FREE",
+      };
+    }
+  }
+
+  return {
+    success: true,
+    plan: plan?.planType || "FREE",
+  };
+};
 
 export const goToDashboardDefaultTeam = async () => {
   const session = await auth.api.getSession({
@@ -291,6 +320,9 @@ export const createTeam = async (prev: null, formData: FormData) => {
   const user = session.user;
   const name = formData.get("name");
 
+  // check the subscription plan of the user
+  let status = await checkUserTeamPlanSubscription();
+
   if (!name || typeof name !== "string") {
     throw new Error("Team name is required");
   }
@@ -300,23 +332,44 @@ export const createTeam = async (prev: null, formData: FormData) => {
   // create slug from the team name
   const slug = generateSlug(name);
 
-  // Create a new team for the user
-  const team = await prisma.team.create({
-    data: {
-      name: name || "My Team",
-      slug: slug,
-      team_owner: user.id,
-    },
-  });
+  if (status.plan === "FREE") {
+    const team = await prisma.team.create({
+      data: {
+        name: name || "My Team",
+        slug: slug,
+        team_owner: user.id,
+      },
+    });
 
-  // create team member
-  const member = await prisma.teamMember.create({
-    data: {
-      user_id: user.id,
-      team_id: team.id,
-      role: "OWNER",
-    },
-  });
+    // create team member
+    const member = await prisma.teamMember.create({
+      data: {
+        user_id: user.id,
+        team_id: team.id,
+        role: "OWNER",
+      },
+    });
+  } else if (status.plan === "PRO") {
+    const team = await prisma.team.create({
+      data: {
+        name: name || "My Team",
+        slug: slug,
+        team_owner: user.id,
+        defaultPlan: "PRO",
+      },
+    });
+
+    // create team member
+    const member = await prisma.teamMember.create({
+      data: {
+        user_id: user.id,
+        team_id: team.id,
+        role: "OWNER",
+      },
+    });
+  }
+
+  // Create a new team for the user
 
   // revalidate the team page to reflect the new team
   revalidatePath(`/${slug}`);

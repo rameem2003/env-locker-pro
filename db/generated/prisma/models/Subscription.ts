@@ -392,10 +392,6 @@ export type EnumSubscriptionStatusFieldUpdateOperationsInput = {
   set?: $Enums.SubscriptionStatus
 }
 
-export type EnumPricePlanTypeFieldUpdateOperationsInput = {
-  set?: $Enums.PricePlanType
-}
-
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }

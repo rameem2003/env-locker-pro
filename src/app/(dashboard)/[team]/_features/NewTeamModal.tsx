@@ -1,5 +1,8 @@
 "use client";
-import { createTeam } from "@/app/_actions/team.action";
+import {
+  checkUserTeamPlanSubscription,
+  createTeam,
+} from "@/app/_actions/team.action";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,11 +14,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PlusIcon } from "lucide-react";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 
 const NewTeamModal = ({
   open,
@@ -26,23 +27,14 @@ const NewTeamModal = ({
 }) => {
   const [state, formAction, isPending] = useActionState(createTeam, null);
 
-  console.log(state);
+  useEffect(() => {
+    if (open) {
+      checkUserTeamPlanSubscription();
+    }
+  }, [open]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      {/* <DialogTrigger
-          render={
-            <Button
-            type="button"
-            className="w-full bg-transparent hover:bg-transparent hover:text-accent-foreground focus:bg-transparent focus:text-accent-foreground"
-            >
-            <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
-            <PlusIcon className="size-4 text-white" />
-            </div>
-            <div className="font-medium text-muted-foreground">Add team</div>
-            </Button>
-            }
-            /> */}
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Add team</DialogTitle>

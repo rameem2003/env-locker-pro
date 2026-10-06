@@ -97,7 +97,8 @@ export const TeamScalarFieldEnum = {
   slug: 'slug',
   team_owner: 'team_owner',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  defaultPlan: 'defaultPlan'
 } as const
 
 export type TeamScalarFieldEnum = (typeof TeamScalarFieldEnum)[keyof typeof TeamScalarFieldEnum]
@@ -122,7 +123,8 @@ export const ProjectScalarFieldEnum = {
   description: 'description',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  team_id: 'team_id'
+  team_id: 'team_id',
+  defaultPlan: 'defaultPlan'
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]

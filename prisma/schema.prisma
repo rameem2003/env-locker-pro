@@ -61,6 +61,7 @@ model Team {
   updatedAt  DateTime     @updatedAt
   members    TeamMember[]
   projects   Project[]
+  defaultPlan PricePlanType @default(FREE)
   @@index([team_owner, slug])
 }
 
@@ -86,6 +87,7 @@ model Project {
   team_id   String
   team      Team     @relation(fields: [team_id], references: [id], onDelete: Cascade)
   env_store ENVStore[]
+  defaultPlan PricePlanType @default(FREE)
   @@index([team_id])
   @@map("project")
 }

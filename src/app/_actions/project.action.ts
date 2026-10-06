@@ -7,11 +7,41 @@ import { success } from "better-auth";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { checkSubscription } from "./subscription.action";
+import { pricePlans } from "@/lib/price-plan";
 
 interface state {
   success: boolean;
   message: string;
 }
+
+export const checkUserProjectPlanSubscription = async (team: string) => {
+  // check the subscription plan of the user
+  let plan = await checkSubscription();
+
+  if (plan?.planType == "FREE") {
+    // extract the total limit of teams from the plan
+    const planData = pricePlans.find((d) => d.planType === plan.planType);
+
+    // find the total number of projects the user has
+    let projects = await getAllProjects(team);
+
+    if (projects.length >= planData?.freeProject!) {
+      redirect(`/upgrade?reason=project-limit-reached`);
+    } else {
+      return {
+        success: true,
+        plan: plan?.planType || "FREE",
+      };
+    }
+  }
+
+  return {
+    success: true,
+    plan: plan?.planType || "FREE",
+  };
+};
+
 export const createProject = async (
   team: string,
   prevState: null | undefined,
@@ -26,6 +56,8 @@ export const createProject = async (
   }
 
   const user = session.user;
+
+  let status = await checkUserProjectPlanSubscription(team);
 
   // console.log({
   //   name: formData.get("name"),
@@ -66,14 +98,26 @@ export const createProject = async (
 
   let slug = generateSlug(rawName);
 
-  await prisma.project.create({
-    data: {
-      name: rawName,
-      slug,
-      description: description || "",
-      team_id: validTeam.id,
-    },
-  });
+  if (status.plan === "FREE") {
+    await prisma.project.create({
+      data: {
+        name: rawName,
+        slug,
+        description: description || "",
+        team_id: validTeam.id,
+      },
+    });
+  } else if (status.plan === "PRO") {
+    await prisma.project.create({
+      data: {
+        name: rawName,
+        slug,
+        description: description || "",
+        team_id: validTeam.id,
+        defaultPlan: "PRO",
+      },
+    });
+  }
 
   revalidatePath(`/${team}`);
   redirect(`/${team}`);

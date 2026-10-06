@@ -14,21 +14,35 @@ import {
 } from "@/components/ui/sheet";
 import { PlusIcon } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
-import { createProject } from "@/app/_actions/project.action";
-import { useActionState } from "react";
+import {
+  checkUserProjectPlanSubscription,
+  createProject,
+} from "@/app/_actions/project.action";
+import { useActionState, useEffect, useState } from "react";
 
 const NewProjectSheet = ({ team }: { team: string }) => {
+  const [open, setOpen] = useState(false);
   const createProjectWithTeam = createProject.bind(null, team);
   const [state, formAction, isPending] = useActionState(
     createProjectWithTeam,
     null,
   );
 
+  useEffect(() => {
+    if (open) {
+      console.log(open);
+      checkUserProjectPlanSubscription(team);
+    }
+  }, [open]);
+
   return (
     <Sheet>
       <SheetTrigger
         render={
-          <Button className="flex items-center gap-2 cursor-pointer">
+          <Button
+            onClick={() => setOpen(true)}
+            className="flex items-center gap-2 cursor-pointer"
+          >
             <PlusIcon className="mr-2 h-4 w-4" /> New Project
           </Button>
         }
@@ -69,6 +83,7 @@ const NewProjectSheet = ({ team }: { team: string }) => {
               {isPending ? "Creating Project...." : "Create Project"}
             </Button>
             <SheetClose
+              onClick={() => setOpen(false)}
               render={
                 <Button className="cursor-pointer" variant="outline">
                   Close

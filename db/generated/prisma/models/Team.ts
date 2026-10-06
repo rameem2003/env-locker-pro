@@ -31,6 +31,7 @@ export type TeamMinAggregateOutputType = {
   team_owner: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  defaultPlan: $Enums.PricePlanType | null
 }
 
 export type TeamMaxAggregateOutputType = {
@@ -40,6 +41,7 @@ export type TeamMaxAggregateOutputType = {
   team_owner: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  defaultPlan: $Enums.PricePlanType | null
 }
 
 export type TeamCountAggregateOutputType = {
@@ -49,6 +51,7 @@ export type TeamCountAggregateOutputType = {
   team_owner: number
   createdAt: number
   updatedAt: number
+  defaultPlan: number
   _all: number
 }
 
@@ -60,6 +63,7 @@ export type TeamMinAggregateInputType = {
   team_owner?: true
   createdAt?: true
   updatedAt?: true
+  defaultPlan?: true
 }
 
 export type TeamMaxAggregateInputType = {
@@ -69,6 +73,7 @@ export type TeamMaxAggregateInputType = {
   team_owner?: true
   createdAt?: true
   updatedAt?: true
+  defaultPlan?: true
 }
 
 export type TeamCountAggregateInputType = {
@@ -78,6 +83,7 @@ export type TeamCountAggregateInputType = {
   team_owner?: true
   createdAt?: true
   updatedAt?: true
+  defaultPlan?: true
   _all?: true
 }
 
@@ -160,6 +166,7 @@ export type TeamGroupByOutputType = {
   team_owner: string
   createdAt: Date
   updatedAt: Date
+  defaultPlan: $Enums.PricePlanType
   _count: TeamCountAggregateOutputType | null
   _min: TeamMinAggregateOutputType | null
   _max: TeamMaxAggregateOutputType | null
@@ -190,6 +197,7 @@ export type TeamWhereInput = {
   team_owner?: Prisma.StringFilter<"Team"> | string
   createdAt?: Prisma.DateTimeFilter<"Team"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Team"> | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFilter<"Team"> | $Enums.PricePlanType
   User?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   members?: Prisma.TeamMemberListRelationFilter
   projects?: Prisma.ProjectListRelationFilter
@@ -202,6 +210,7 @@ export type TeamOrderByWithRelationInput = {
   team_owner?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
   User?: Prisma.UserOrderByWithRelationInput
   members?: Prisma.TeamMemberOrderByRelationAggregateInput
   projects?: Prisma.ProjectOrderByRelationAggregateInput
@@ -217,6 +226,7 @@ export type TeamWhereUniqueInput = Prisma.AtLeast<{
   team_owner?: Prisma.StringFilter<"Team"> | string
   createdAt?: Prisma.DateTimeFilter<"Team"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Team"> | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFilter<"Team"> | $Enums.PricePlanType
   User?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   members?: Prisma.TeamMemberListRelationFilter
   projects?: Prisma.ProjectListRelationFilter
@@ -229,6 +239,7 @@ export type TeamOrderByWithAggregationInput = {
   team_owner?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
   _count?: Prisma.TeamCountOrderByAggregateInput
   _max?: Prisma.TeamMaxOrderByAggregateInput
   _min?: Prisma.TeamMinOrderByAggregateInput
@@ -244,6 +255,7 @@ export type TeamScalarWhereWithAggregatesInput = {
   team_owner?: Prisma.StringWithAggregatesFilter<"Team"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Team"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Team"> | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeWithAggregatesFilter<"Team"> | $Enums.PricePlanType
 }
 
 export type TeamCreateInput = {
@@ -252,6 +264,7 @@ export type TeamCreateInput = {
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   User: Prisma.UserCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
   projects?: Prisma.ProjectCreateNestedManyWithoutTeamInput
@@ -264,6 +277,7 @@ export type TeamUncheckedCreateInput = {
   team_owner: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTeamInput
 }
@@ -274,6 +288,7 @@ export type TeamUpdateInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   User?: Prisma.UserUpdateOneRequiredWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutTeamNestedInput
@@ -286,6 +301,7 @@ export type TeamUncheckedUpdateInput = {
   team_owner?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutTeamNestedInput
 }
@@ -297,6 +313,7 @@ export type TeamCreateManyInput = {
   team_owner: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
 }
 
 export type TeamUpdateManyMutationInput = {
@@ -305,6 +322,7 @@ export type TeamUpdateManyMutationInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
 }
 
 export type TeamUncheckedUpdateManyInput = {
@@ -314,6 +332,7 @@ export type TeamUncheckedUpdateManyInput = {
   team_owner?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
 }
 
 export type TeamListRelationFilter = {
@@ -333,6 +352,7 @@ export type TeamCountOrderByAggregateInput = {
   team_owner?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
 }
 
 export type TeamMaxOrderByAggregateInput = {
@@ -342,6 +362,7 @@ export type TeamMaxOrderByAggregateInput = {
   team_owner?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
 }
 
 export type TeamMinOrderByAggregateInput = {
@@ -351,6 +372,7 @@ export type TeamMinOrderByAggregateInput = {
   team_owner?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
 }
 
 export type TeamScalarRelationFilter = {
@@ -400,6 +422,10 @@ export type TeamUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.TeamScalarWhereInput | Prisma.TeamScalarWhereInput[]
 }
 
+export type EnumPricePlanTypeFieldUpdateOperationsInput = {
+  set?: $Enums.PricePlanType
+}
+
 export type TeamCreateNestedOneWithoutMembersInput = {
   create?: Prisma.XOR<Prisma.TeamCreateWithoutMembersInput, Prisma.TeamUncheckedCreateWithoutMembersInput>
   connectOrCreate?: Prisma.TeamCreateOrConnectWithoutMembersInput
@@ -434,6 +460,7 @@ export type TeamCreateWithoutUserInput = {
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
   projects?: Prisma.ProjectCreateNestedManyWithoutTeamInput
 }
@@ -444,6 +471,7 @@ export type TeamUncheckedCreateWithoutUserInput = {
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTeamInput
 }
@@ -484,6 +512,7 @@ export type TeamScalarWhereInput = {
   team_owner?: Prisma.StringFilter<"Team"> | string
   createdAt?: Prisma.DateTimeFilter<"Team"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Team"> | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFilter<"Team"> | $Enums.PricePlanType
 }
 
 export type TeamCreateWithoutMembersInput = {
@@ -492,6 +521,7 @@ export type TeamCreateWithoutMembersInput = {
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   User: Prisma.UserCreateNestedOneWithoutTeamsInput
   projects?: Prisma.ProjectCreateNestedManyWithoutTeamInput
 }
@@ -503,6 +533,7 @@ export type TeamUncheckedCreateWithoutMembersInput = {
   team_owner: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTeamInput
 }
 
@@ -528,6 +559,7 @@ export type TeamUpdateWithoutMembersInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   User?: Prisma.UserUpdateOneRequiredWithoutTeamsNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutTeamNestedInput
 }
@@ -539,6 +571,7 @@ export type TeamUncheckedUpdateWithoutMembersInput = {
   team_owner?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutTeamNestedInput
 }
 
@@ -548,6 +581,7 @@ export type TeamCreateWithoutProjectsInput = {
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   User: Prisma.UserCreateNestedOneWithoutTeamsInput
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
 }
@@ -559,6 +593,7 @@ export type TeamUncheckedCreateWithoutProjectsInput = {
   team_owner: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
 }
 
@@ -584,6 +619,7 @@ export type TeamUpdateWithoutProjectsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   User?: Prisma.UserUpdateOneRequiredWithoutTeamsNestedInput
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
 }
@@ -595,6 +631,7 @@ export type TeamUncheckedUpdateWithoutProjectsInput = {
   team_owner?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
 }
 
@@ -604,6 +641,7 @@ export type TeamCreateManyUserInput = {
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
 }
 
 export type TeamUpdateWithoutUserInput = {
@@ -612,6 +650,7 @@ export type TeamUpdateWithoutUserInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutTeamNestedInput
 }
@@ -622,6 +661,7 @@ export type TeamUncheckedUpdateWithoutUserInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutTeamNestedInput
 }
@@ -632,6 +672,7 @@ export type TeamUncheckedUpdateManyWithoutUserInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
 }
 
 
@@ -681,6 +722,7 @@ export type TeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   team_owner?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  defaultPlan?: boolean
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Team$membersArgs<ExtArgs>
   projects?: boolean | Prisma.Team$projectsArgs<ExtArgs>
@@ -694,6 +736,7 @@ export type TeamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   team_owner?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  defaultPlan?: boolean
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["team"]>
 
@@ -704,6 +747,7 @@ export type TeamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   team_owner?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  defaultPlan?: boolean
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["team"]>
 
@@ -714,9 +758,10 @@ export type TeamSelectScalar = {
   team_owner?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  defaultPlan?: boolean
 }
 
-export type TeamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "team_owner" | "createdAt" | "updatedAt", ExtArgs["result"]["team"]>
+export type TeamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "team_owner" | "createdAt" | "updatedAt" | "defaultPlan", ExtArgs["result"]["team"]>
 export type TeamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   User?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Team$membersArgs<ExtArgs>
@@ -744,6 +789,7 @@ export type $TeamPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     team_owner: string
     createdAt: Date
     updatedAt: Date
+    defaultPlan: $Enums.PricePlanType
   }, ExtArgs["result"]["team"]>
   composites: {}
 }
@@ -1176,6 +1222,7 @@ export interface TeamFieldRefs {
   readonly team_owner: Prisma.FieldRef<"Team", 'String'>
   readonly createdAt: Prisma.FieldRef<"Team", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Team", 'DateTime'>
+  readonly defaultPlan: Prisma.FieldRef<"Team", 'PricePlanType'>
 }
     
 

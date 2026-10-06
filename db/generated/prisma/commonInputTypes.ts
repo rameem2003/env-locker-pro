@@ -123,6 +123,23 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type EnumPricePlanTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PricePlanType | Prisma.EnumPricePlanTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel> | $Enums.PricePlanType
+}
+
+export type EnumPricePlanTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PricePlanType | Prisma.EnumPricePlanTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPricePlanTypeWithAggregatesFilter<$PrismaModel> | $Enums.PricePlanType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel>
+}
+
 export type EnumRoleFilter<$PrismaModel = never> = {
   equals?: $Enums.Role | Prisma.EnumRoleFieldRefInput<$PrismaModel>
   in?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
@@ -147,13 +164,6 @@ export type EnumSubscriptionStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumSubscriptionStatusFilter<$PrismaModel> | $Enums.SubscriptionStatus
 }
 
-export type EnumPricePlanTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.PricePlanType | Prisma.EnumPricePlanTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel> | $Enums.PricePlanType
-}
-
 export type DateTimeNullableFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
   in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -173,16 +183,6 @@ export type EnumSubscriptionStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumSubscriptionStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumSubscriptionStatusFilter<$PrismaModel>
-}
-
-export type EnumPricePlanTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.PricePlanType | Prisma.EnumPricePlanTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumPricePlanTypeWithAggregatesFilter<$PrismaModel> | $Enums.PricePlanType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel>
 }
 
 export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -338,6 +338,23 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type NestedEnumPricePlanTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PricePlanType | Prisma.EnumPricePlanTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel> | $Enums.PricePlanType
+}
+
+export type NestedEnumPricePlanTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PricePlanType | Prisma.EnumPricePlanTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPricePlanTypeWithAggregatesFilter<$PrismaModel> | $Enums.PricePlanType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel>
+}
+
 export type NestedEnumRoleFilter<$PrismaModel = never> = {
   equals?: $Enums.Role | Prisma.EnumRoleFieldRefInput<$PrismaModel>
   in?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
@@ -362,13 +379,6 @@ export type NestedEnumSubscriptionStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumSubscriptionStatusFilter<$PrismaModel> | $Enums.SubscriptionStatus
 }
 
-export type NestedEnumPricePlanTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.PricePlanType | Prisma.EnumPricePlanTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel> | $Enums.PricePlanType
-}
-
 export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
   in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -388,16 +398,6 @@ export type NestedEnumSubscriptionStatusWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumSubscriptionStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumSubscriptionStatusFilter<$PrismaModel>
-}
-
-export type NestedEnumPricePlanTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.PricePlanType | Prisma.EnumPricePlanTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.PricePlanType[] | Prisma.ListEnumPricePlanTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumPricePlanTypeWithAggregatesFilter<$PrismaModel> | $Enums.PricePlanType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumPricePlanTypeFilter<$PrismaModel>
 }
 
 export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {

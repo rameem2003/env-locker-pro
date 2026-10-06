@@ -1149,7 +1149,8 @@ export const TeamScalarFieldEnum = {
   slug: 'slug',
   team_owner: 'team_owner',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  defaultPlan: 'defaultPlan'
 } as const
 
 export type TeamScalarFieldEnum = (typeof TeamScalarFieldEnum)[keyof typeof TeamScalarFieldEnum]
@@ -1174,7 +1175,8 @@ export const ProjectScalarFieldEnum = {
   description: 'description',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  team_id: 'team_id'
+  team_id: 'team_id',
+  defaultPlan: 'defaultPlan'
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
@@ -1317,6 +1319,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'PricePlanType'
+ */
+export type EnumPricePlanTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PricePlanType'>
+    
+
+
+/**
+ * Reference to a field of type 'PricePlanType[]'
+ */
+export type ListEnumPricePlanTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PricePlanType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Role'
  */
 export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
@@ -1341,20 +1357,6 @@ export type EnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'SubscriptionStatus[]'
  */
 export type ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'PricePlanType'
- */
-export type EnumPricePlanTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PricePlanType'>
-    
-
-
-/**
- * Reference to a field of type 'PricePlanType[]'
- */
-export type ListEnumPricePlanTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PricePlanType[]'>
     
 
 

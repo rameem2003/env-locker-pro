@@ -32,6 +32,7 @@ export type ProjectMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   team_id: string | null
+  defaultPlan: $Enums.PricePlanType | null
 }
 
 export type ProjectMaxAggregateOutputType = {
@@ -42,6 +43,7 @@ export type ProjectMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   team_id: string | null
+  defaultPlan: $Enums.PricePlanType | null
 }
 
 export type ProjectCountAggregateOutputType = {
@@ -52,6 +54,7 @@ export type ProjectCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   team_id: number
+  defaultPlan: number
   _all: number
 }
 
@@ -64,6 +67,7 @@ export type ProjectMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   team_id?: true
+  defaultPlan?: true
 }
 
 export type ProjectMaxAggregateInputType = {
@@ -74,6 +78,7 @@ export type ProjectMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   team_id?: true
+  defaultPlan?: true
 }
 
 export type ProjectCountAggregateInputType = {
@@ -84,6 +89,7 @@ export type ProjectCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   team_id?: true
+  defaultPlan?: true
   _all?: true
 }
 
@@ -167,6 +173,7 @@ export type ProjectGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   team_id: string
+  defaultPlan: $Enums.PricePlanType
   _count: ProjectCountAggregateOutputType | null
   _min: ProjectMinAggregateOutputType | null
   _max: ProjectMaxAggregateOutputType | null
@@ -198,6 +205,7 @@ export type ProjectWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   team_id?: Prisma.StringFilter<"Project"> | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFilter<"Project"> | $Enums.PricePlanType
   team?: Prisma.XOR<Prisma.TeamScalarRelationFilter, Prisma.TeamWhereInput>
   env_store?: Prisma.ENVStoreListRelationFilter
 }
@@ -210,6 +218,7 @@ export type ProjectOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   team_id?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
   team?: Prisma.TeamOrderByWithRelationInput
   env_store?: Prisma.ENVStoreOrderByRelationAggregateInput
 }
@@ -225,6 +234,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   team_id?: Prisma.StringFilter<"Project"> | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFilter<"Project"> | $Enums.PricePlanType
   team?: Prisma.XOR<Prisma.TeamScalarRelationFilter, Prisma.TeamWhereInput>
   env_store?: Prisma.ENVStoreListRelationFilter
 }, "id" | "slug">
@@ -237,6 +247,7 @@ export type ProjectOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   team_id?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
   _max?: Prisma.ProjectMaxOrderByAggregateInput
   _min?: Prisma.ProjectMinOrderByAggregateInput
@@ -253,6 +264,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   team_id?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  defaultPlan?: Prisma.EnumPricePlanTypeWithAggregatesFilter<"Project"> | $Enums.PricePlanType
 }
 
 export type ProjectCreateInput = {
@@ -262,6 +274,7 @@ export type ProjectCreateInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   team: Prisma.TeamCreateNestedOneWithoutProjectsInput
   env_store?: Prisma.ENVStoreCreateNestedManyWithoutProjectInput
 }
@@ -274,6 +287,7 @@ export type ProjectUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   team_id: string
+  defaultPlan?: $Enums.PricePlanType
   env_store?: Prisma.ENVStoreUncheckedCreateNestedManyWithoutProjectInput
 }
 
@@ -284,6 +298,7 @@ export type ProjectUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   team?: Prisma.TeamUpdateOneRequiredWithoutProjectsNestedInput
   env_store?: Prisma.ENVStoreUpdateManyWithoutProjectNestedInput
 }
@@ -296,6 +311,7 @@ export type ProjectUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   team_id?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   env_store?: Prisma.ENVStoreUncheckedUpdateManyWithoutProjectNestedInput
 }
 
@@ -307,6 +323,7 @@ export type ProjectCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   team_id: string
+  defaultPlan?: $Enums.PricePlanType
 }
 
 export type ProjectUpdateManyMutationInput = {
@@ -316,6 +333,7 @@ export type ProjectUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
 }
 
 export type ProjectUncheckedUpdateManyInput = {
@@ -326,6 +344,7 @@ export type ProjectUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   team_id?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
 }
 
 export type ProjectListRelationFilter = {
@@ -346,6 +365,7 @@ export type ProjectCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   team_id?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
 }
 
 export type ProjectMaxOrderByAggregateInput = {
@@ -356,6 +376,7 @@ export type ProjectMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   team_id?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
 }
 
 export type ProjectMinOrderByAggregateInput = {
@@ -366,6 +387,7 @@ export type ProjectMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   team_id?: Prisma.SortOrder
+  defaultPlan?: Prisma.SortOrder
 }
 
 export type ProjectScalarRelationFilter = {
@@ -436,6 +458,7 @@ export type ProjectCreateWithoutTeamInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   env_store?: Prisma.ENVStoreCreateNestedManyWithoutProjectInput
 }
 
@@ -446,6 +469,7 @@ export type ProjectUncheckedCreateWithoutTeamInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   env_store?: Prisma.ENVStoreUncheckedCreateNestedManyWithoutProjectInput
 }
 
@@ -486,6 +510,7 @@ export type ProjectScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   team_id?: Prisma.StringFilter<"Project"> | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFilter<"Project"> | $Enums.PricePlanType
 }
 
 export type ProjectCreateWithoutEnv_storeInput = {
@@ -495,6 +520,7 @@ export type ProjectCreateWithoutEnv_storeInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
   team: Prisma.TeamCreateNestedOneWithoutProjectsInput
 }
 
@@ -506,6 +532,7 @@ export type ProjectUncheckedCreateWithoutEnv_storeInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   team_id: string
+  defaultPlan?: $Enums.PricePlanType
 }
 
 export type ProjectCreateOrConnectWithoutEnv_storeInput = {
@@ -531,6 +558,7 @@ export type ProjectUpdateWithoutEnv_storeInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   team?: Prisma.TeamUpdateOneRequiredWithoutProjectsNestedInput
 }
 
@@ -542,6 +570,7 @@ export type ProjectUncheckedUpdateWithoutEnv_storeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   team_id?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
 }
 
 export type ProjectCreateManyTeamInput = {
@@ -551,6 +580,7 @@ export type ProjectCreateManyTeamInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultPlan?: $Enums.PricePlanType
 }
 
 export type ProjectUpdateWithoutTeamInput = {
@@ -560,6 +590,7 @@ export type ProjectUpdateWithoutTeamInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   env_store?: Prisma.ENVStoreUpdateManyWithoutProjectNestedInput
 }
 
@@ -570,6 +601,7 @@ export type ProjectUncheckedUpdateWithoutTeamInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
   env_store?: Prisma.ENVStoreUncheckedUpdateManyWithoutProjectNestedInput
 }
 
@@ -580,6 +612,7 @@ export type ProjectUncheckedUpdateManyWithoutTeamInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultPlan?: Prisma.EnumPricePlanTypeFieldUpdateOperationsInput | $Enums.PricePlanType
 }
 
 
@@ -621,6 +654,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   updatedAt?: boolean
   team_id?: boolean
+  defaultPlan?: boolean
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
   env_store?: boolean | Prisma.Project$env_storeArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
@@ -634,6 +668,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   team_id?: boolean
+  defaultPlan?: boolean
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
@@ -645,6 +680,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   team_id?: boolean
+  defaultPlan?: boolean
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
@@ -656,9 +692,10 @@ export type ProjectSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   team_id?: boolean
+  defaultPlan?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "description" | "createdAt" | "updatedAt" | "team_id", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "description" | "createdAt" | "updatedAt" | "team_id" | "defaultPlan", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
   env_store?: boolean | Prisma.Project$env_storeArgs<ExtArgs>
@@ -685,6 +722,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     createdAt: Date
     updatedAt: Date
     team_id: string
+    defaultPlan: $Enums.PricePlanType
   }, ExtArgs["result"]["project"]>
   composites: {}
 }
@@ -1117,6 +1155,7 @@ export interface ProjectFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly team_id: Prisma.FieldRef<"Project", 'String'>
+  readonly defaultPlan: Prisma.FieldRef<"Project", 'PricePlanType'>
 }
     
 
