@@ -43,3 +43,6 @@ export const pricePlans = [
     ],
   },
 ];
+
+// get the type of plan by planType
+export type PricePlanType = (typeof pricePlans)[0];

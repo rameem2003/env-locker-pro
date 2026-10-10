@@ -1,4 +1,7 @@
+"use server";
 import { auth } from "@/lib/auth";
+import { initiatePayment } from "@/lib/payment-gateway";
+import { pricePlans } from "@/lib/price-plan";
 import prisma from "@/lib/prisma";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -22,4 +25,29 @@ export const checkSubscription = async () => {
   });
 
   return subscription;
+};
+
+export const perchaseSubscription = async (
+  planType: "FREE" | "PRO" | "ENTERPRISE",
+) => {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/access");
+  }
+
+  const user = session.user;
+
+  let getPlan = pricePlans.find((plan) => plan.planType === planType);
+
+  let payment = await initiatePayment(
+    getPlan?.price,
+    getPlan?.currency,
+    user.name,
+    user.email,
+  );
+
+  return payment;
 };
