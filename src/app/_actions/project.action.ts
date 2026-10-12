@@ -36,6 +36,22 @@ export const checkUserProjectPlanSubscription = async (team: string) => {
     }
   }
 
+  if (plan?.planType === "PRO") {
+    // check the expiry date crossed or not
+    const currentDate = new Date();
+    const expiryDate = plan?.expiredAt;
+
+    // just console it the current date and expiry date
+    console.log({
+      currentDate,
+      expiryDate,
+    });
+
+    if (expiryDate && currentDate > expiryDate) {
+      redirect(`/upgrade?reason=subscription-expired`);
+    }
+  }
+
   return {
     success: true,
     plan: plan?.planType || "FREE",

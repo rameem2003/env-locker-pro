@@ -9,6 +9,7 @@ export const sslcz = new SSLCommerzPayment(store_id, store_passwd, is_live);
 export const initiatePayment = async (
   price: number = 0,
   currency: string = "BDT",
+  userId: string,
   userName: string,
   email: string,
 ) => {
@@ -21,7 +22,7 @@ export const initiatePayment = async (
     currency: currency,
     tran_id: tran_id,
     // SSLCommerz redirects to these POST endpoints after payment interaction
-    success_url: `${baseUrl}/api/payment/success?tran_id=${tran_id}`,
+    success_url: `${baseUrl}/api/payment/success?tran_id=${tran_id}&userId=${userId}`,
     fail_url: `${baseUrl}/api/payment/fail?tran_id=${tran_id}`,
     cancel_url: `${baseUrl}/api/payment/cancel?tran_id=${tran_id}`,
     ipn_url: `${baseUrl}/api/payment/ipn`,

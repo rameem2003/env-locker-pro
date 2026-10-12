@@ -12,7 +12,9 @@ const page = () => {
     let data = await perchaseSubscription(planType);
 
     if (data.success) {
-      window.location.href = data.url;
+      if (window) {
+        window.location.href = data.url;
+      }
     } else {
       alert(data.message);
     }

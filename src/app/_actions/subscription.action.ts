@@ -45,9 +45,34 @@ export const perchaseSubscription = async (
   let payment = await initiatePayment(
     getPlan?.price,
     getPlan?.currency,
+    user.id,
     user.name,
     user.email,
   );
 
   return payment;
+};
+
+export const updateSubscriptionStatus = async (userId: string) => {
+  // const session = await auth.api.getSession({
+  //   headers: await headers(),
+  // });
+
+  // // if (!session) {
+  // //   redirect("/access");
+  // // }
+
+  // const user = session.user;
+
+  // // update the subscription planType PRO to FREE and
+  // add expired date for 1 month from now
+  await prisma.subscription.update({
+    where: {
+      userId,
+    },
+    data: {
+      planType: "PRO",
+      expiredAt: new Date(new Date().setMonth(new Date().getMonth() + 1)),
+    },
+  });
 };
