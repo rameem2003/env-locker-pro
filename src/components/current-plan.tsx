@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import Link from "next/link";
+import { SparklesIcon } from "lucide-react";
 
 const CurrentPlan = ({ data }: { data: SubscriptionType | null }) => {
   const [expire, setExpire] = useState(false);
@@ -21,9 +22,13 @@ const CurrentPlan = ({ data }: { data: SubscriptionType | null }) => {
 
   if (data?.planType == "FREE") {
     return (
-      <Card className="gap-2 p-3 border-2 rounded-md border-green-500 bg-green-950">
-        <p className="text-sm text-green-500 font-bold">Current Plan: Free</p>
-        <Button className="bg-green-500 hover:bg-green-600  text-black rounded-md mt-0">
+      <Card className="gap-2 p-3 border-2 rounded-md border-orange-500">
+        <SparklesIcon className="text-orange-500" />
+        <p className="text-lg text-orange-500 font-bold">Upgrade to Pro</p>
+        <p className="text-xs text-orange-500">
+          Upgrade to a premium plan for enhanced features and benefits.
+        </p>
+        <Button className="bg-orange-500 hover:bg-orange-600  text-black rounded-md mt-0">
           Upgrade to PRO
         </Button>
       </Card>
@@ -59,7 +64,7 @@ const CurrentPlan = ({ data }: { data: SubscriptionType | null }) => {
     );
   }
 
-  return <Card></Card>;
+  return <></>;
 };
 
 export default CurrentPlan;

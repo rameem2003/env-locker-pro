@@ -21,7 +21,7 @@ const SubscriptionPlanCard = ({
   return (
     <>
       {plan.popular ? (
-        <div className={`w-6/12 gap-0`}>
+        <div className={` w-full lg:w-6/12 gap-0`}>
           <div className="w-full py-2 px-6 bg-green-600">
             <h4 className=" font-bold text-base font-mono">Popular</h4>
           </div>
@@ -70,7 +70,7 @@ const SubscriptionPlanCard = ({
           </Card>
         </div>
       ) : (
-        <Card className={`w-6/12 gap-0`}>
+        <Card className={`w-full lg:w-6/12 gap-0`}>
           <Badge className=" px-8">{plan.planType}</Badge>
           <CardHeader className=" text-4xl font-bold mt-4">
             {plan.title}

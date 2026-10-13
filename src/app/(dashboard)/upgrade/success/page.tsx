@@ -1,4 +1,5 @@
 "use client";
+import { Check } from "lucide-react";
 import React, { useEffect } from "react";
 
 const page = () => {
@@ -15,6 +16,10 @@ const page = () => {
       {/*successfull purchase subscription*/}
       <section className=" max-w-250 mx-auto px-2 lg:p-0">
         <section className=" w-full text-center mb-10">
+          <span className="mx-auto animate-bounce mb-8 w-30 h-30 border-2 border-green-400 bg-green-900 rounded-full flex items-center justify-center">
+            <Check className=" text-white w-15 h-15 bg-green-600 rounded-full" />
+          </span>
+
           <h1 className=" text-4xl font-bold text-white font-heading">
             Subscription Purchased Successfully
           </h1>

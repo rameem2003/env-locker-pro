@@ -39,7 +39,7 @@ const page = () => {
 
         <ShowSubscriptionWarning />
 
-        <section className=" mt-10 flex flex-row flex-wrap justify-center items-center">
+        <section className=" mt-10 flex flex-col gap-10 lg:gap-0 lg:flex-row flex-wrap justify-center items-center">
           {pricePlans.map((p, i) => (
             <SubscriptionPlanCard
               plan={p}

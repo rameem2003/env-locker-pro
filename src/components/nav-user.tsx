@@ -20,12 +20,11 @@ import { authClient } from "@/lib/auth-client";
 import {
   ChevronsUpDownIcon,
   SparklesIcon,
-  BadgeCheckIcon,
-  CreditCardIcon,
-  BellIcon,
   LogOutIcon,
+  Check,
 } from "lucide-react";
 import { redirect } from "next/navigation";
+import { Badge } from "./ui/badge";
 
 export function NavUser() {
   const { isMobile } = useSidebar();
@@ -46,9 +45,12 @@ export function NavUser() {
               <SidebarMenuButton size="lg" className="aria-expanded:bg-muted" />
             }
           >
-            <Avatar>
+            <Avatar className="relative">
               <AvatarImage src={data?.user?.name} alt={data?.user.name} />
               <AvatarFallback>{data?.user.name.charAt(0)}</AvatarFallback>
+              <Badge className="w-[10px] h-[10px] bg-green-600 rounded-full absolute bottom-0 right-0 ring-1 ring-green-400">
+                <Check />
+              </Badge>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">{data?.user.name}</span>
@@ -65,9 +67,12 @@ export function NavUser() {
             <DropdownMenuGroup>
               <DropdownMenuLabel className="p-0 font-normal">
                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                  <Avatar>
+                  <Avatar className="relative">
                     <AvatarImage src={data?.user?.name} alt={data?.user.name} />
                     <AvatarFallback>{data?.user.name.charAt(0)}</AvatarFallback>
+                    <Badge className="w-[10px] h-[10px] bg-green-600 rounded-full absolute bottom-0 right-0 ring-1 ring-green-400">
+                      <Check />
+                    </Badge>
                   </Avatar>
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <span className="truncate font-medium capitalize">
@@ -81,14 +86,17 @@ export function NavUser() {
               </DropdownMenuLabel>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            {/*<DropdownMenuGroup>
-              <DropdownMenuItem>
+            <DropdownMenuGroup>
+              <DropdownMenuItem
+                className="cursor-pointer"
+                onClick={() => redirect("/upgrade")}
+              >
                 <SparklesIcon />
                 Upgrade to Pro
               </DropdownMenuItem>
             </DropdownMenuGroup>
-            <DropdownMenuSeparator />*/}
-            {/*<DropdownMenuGroup>
+            {/*<DropdownMenuSeparator />
+            <DropdownMenuGroup>
               <DropdownMenuItem>
                 <BadgeCheckIcon />
                 Account
@@ -101,8 +109,8 @@ export function NavUser() {
                 <BellIcon />
                 Notifications
               </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />*/}
+            </DropdownMenuGroup>*/}
+            <DropdownMenuSeparator />
             <DropdownMenuItem className="cursor-pointer" onClick={handleLogout}>
               <LogOutIcon />
               Log out
