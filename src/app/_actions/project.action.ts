@@ -47,6 +47,10 @@ export const checkUserProjectPlanSubscription = async (team: string) => {
       expiryDate,
     });
 
+    if (!expiryDate) {
+      redirect(`/upgrade?reason=subscription-expired`);
+    }
+
     if (expiryDate && currentDate > expiryDate) {
       redirect(`/upgrade?reason=subscription-expired`);
     }

@@ -24,7 +24,6 @@ const TeamMembers = async ({ teamSlug }: { teamSlug: string }) => {
   // fetch the team members for the given teamSlug
   let teamMembersPromise = teamMemberList(teamSlug);
 
-  // console.log(data);
   return (
     <Card className="mt-10 py-3 px-4">
       <section className=" flex items-start justify-between">
@@ -32,9 +31,6 @@ const TeamMembers = async ({ teamSlug }: { teamSlug: string }) => {
 
         <div className=" flex items-center justify-end gap-3">
           <AddTeamMemberModal teamSlug={teamSlug} />
-          {/*<Button className="flex items-center gap-2 cursor-pointer">
-            <RefreshCcw /> Refresh
-          </Button>*/}
         </div>
       </section>
 

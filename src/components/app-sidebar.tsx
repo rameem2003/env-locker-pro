@@ -39,8 +39,7 @@ export async function AppSidebar({
         <NavProjects />
       </SidebarContent>
       <SidebarFooter>
-        <CurrentPlan data={subscription} />
-        <NavUser />
+        <NavUser subscriptionStatus={subscription} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

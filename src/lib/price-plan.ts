@@ -24,7 +24,7 @@ export const pricePlans = [
     planName: "Pro",
     planType: "PRO",
     title: "Team",
-    price: 10,
+    price: 50,
     currency: "BDT",
     subscriptionPeriod: "Per Month",
     description: "Ideal for growing teams and businesses",

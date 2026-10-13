@@ -13,6 +13,10 @@ const CurrentPlan = ({ data }: { data: SubscriptionType | null }) => {
     const currentDate = new Date();
     const expiryDate = data?.expiredAt;
 
+    if (!expiryDate) {
+      setExpire(true);
+      return;
+    }
     if (expiryDate && currentDate > expiryDate) {
       setExpire(true);
     } else {
@@ -39,20 +43,26 @@ const CurrentPlan = ({ data }: { data: SubscriptionType | null }) => {
     return (
       <Card className=" p-3 border-2 rounded-md border-blue-500 bg-blue-950 gap-0">
         <p className=" text-lg text-blue-500 font-bold">Current Plan: Pro</p>
-        <p className=" text-xs">
-          Expires at:{" "}
-          {data.expiredAt?.toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-          })}{" "}
-          at{" "}
-          {data.expiredAt?.toLocaleTimeString("en-US", {
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true,
-          })}
-        </p>
+        {expire ? (
+          <span className=" text-xs text-red-500">
+            Your subscription has expired.
+          </span>
+        ) : (
+          <p className=" text-xs">
+            Expires at:{" "}
+            {data.expiredAt?.toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            })}{" "}
+            at{" "}
+            {data.expiredAt?.toLocaleTimeString("en-US", {
+              hour: "numeric",
+              minute: "2-digit",
+              hour12: true,
+            })}
+          </p>
+        )}
 
         {expire && (
           <Button

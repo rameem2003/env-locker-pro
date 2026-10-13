@@ -34,8 +34,8 @@ const SubscriptionPlanCard = ({
             <CardContent>
               <p className=" text-sm text-gray-400 mt-2">{plan.description}</p>
               <div className=" mt-8">
-                <span className=" text-7xl">{plan.price}</span>/{" "}
-                <span>{plan.currency}</span>.{" "}
+                <span className=" text-7xl">{plan.price}</span>{" "}
+                <span>{plan.currency}.</span>{" "}
                 <span className=" text-gray-400">
                   {plan.subscriptionPeriod}
                 </span>
@@ -79,8 +79,8 @@ const SubscriptionPlanCard = ({
           <CardContent>
             <p className=" text-sm text-gray-400 mt-2">{plan.description}</p>
             <div className=" mt-8">
-              <span className=" text-7xl">{plan.price}</span>/{" "}
-              <span>{plan.currency}</span>.{" "}
+              <span className=" text-7xl">{plan.price}</span>{" "}
+              <span>{plan.currency}.</span>{" "}
               <span className=" text-gray-400">{plan.subscriptionPeriod}</span>
             </div>
             <ul className=" mt-8">

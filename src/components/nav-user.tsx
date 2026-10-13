@@ -22,11 +22,60 @@ import {
   SparklesIcon,
   LogOutIcon,
   Check,
+  BadgeInfoIcon,
 } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Badge } from "./ui/badge";
+import { SubscriptionType } from "@/lib/types";
+import { useEffect, useState } from "react";
+import CurrentPlan from "./current-plan";
 
-export function NavUser() {
+const ShowBadge = ({
+  subscriptionStatus,
+}: {
+  subscriptionStatus: SubscriptionType | null;
+}) => {
+  const [expire, setExpire] = useState(false);
+  useEffect(() => {
+    const currentDate = new Date();
+    const expiryDate = subscriptionStatus?.expiredAt;
+    if (!expiryDate) {
+      setExpire(true);
+      return;
+    }
+    if (expiryDate && currentDate > expiryDate) {
+      setExpire(true);
+    } else {
+      setExpire(false);
+    }
+  }, []);
+
+  if (subscriptionStatus?.planType == "FREE") {
+    return <></>;
+  }
+
+  if (subscriptionStatus?.planType == "PRO") {
+    return (
+      <>
+        {expire ? (
+          <Badge className="w-[10px] h-[10px] bg-yellow-600 rounded-full absolute bottom-0 right-0 ring-1 ring-yellow-400">
+            <BadgeInfoIcon />
+          </Badge>
+        ) : (
+          <Badge className="w-[10px] h-[10px] bg-green-600 rounded-full absolute bottom-0 right-0 ring-1 ring-green-400">
+            <Check />
+          </Badge>
+        )}
+      </>
+    );
+  }
+};
+
+export function NavUser({
+  subscriptionStatus,
+}: {
+  subscriptionStatus: SubscriptionType | null;
+}) {
   const { isMobile } = useSidebar();
 
   const { data } = authClient.useSession();
@@ -48,9 +97,8 @@ export function NavUser() {
             <Avatar className="relative">
               <AvatarImage src={data?.user?.name} alt={data?.user.name} />
               <AvatarFallback>{data?.user.name.charAt(0)}</AvatarFallback>
-              <Badge className="w-[10px] h-[10px] bg-green-600 rounded-full absolute bottom-0 right-0 ring-1 ring-green-400">
-                <Check />
-              </Badge>
+
+              <ShowBadge subscriptionStatus={subscriptionStatus} />
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">{data?.user.name}</span>
@@ -69,10 +117,10 @@ export function NavUser() {
                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                   <Avatar className="relative">
                     <AvatarImage src={data?.user?.name} alt={data?.user.name} />
-                    <AvatarFallback>{data?.user.name.charAt(0)}</AvatarFallback>
-                    <Badge className="w-[10px] h-[10px] bg-green-600 rounded-full absolute bottom-0 right-0 ring-1 ring-green-400">
-                      <Check />
-                    </Badge>
+                    <AvatarFallback>
+                      {data?.user.name.charAt(0)}
+                    </AvatarFallback>{" "}
+                    <ShowBadge subscriptionStatus={subscriptionStatus} />
                   </Avatar>
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <span className="truncate font-medium capitalize">
@@ -87,13 +135,15 @@ export function NavUser() {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem
+              <CurrentPlan data={subscriptionStatus} />
+              <DropdownMenuSeparator />
+              {/*<DropdownMenuItem
                 className="cursor-pointer"
                 onClick={() => redirect("/upgrade")}
               >
                 <SparklesIcon />
                 Upgrade to Pro
-              </DropdownMenuItem>
+              </DropdownMenuItem>*/}
             </DropdownMenuGroup>
             {/*<DropdownMenuSeparator />
             <DropdownMenuGroup>

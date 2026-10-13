@@ -1,5 +1,9 @@
 "use client";
-import { addNewMemberToTeam, createTeam } from "@/app/_actions/team.action";
+import {
+  addNewMemberToTeam,
+  checkTeamsMembershipSubscription,
+  createTeam,
+} from "@/app/_actions/team.action";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -16,10 +20,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Plus, PlusIcon } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 const AddTeamMemberModal = ({ teamSlug }: { teamSlug: string }) => {
+  const [open, setOpen] = useState(false);
   const addTeamMemberWithTeamSlug = addNewMemberToTeam.bind(null, teamSlug);
 
   const [state, formAction, isPending] = useActionState(
@@ -29,6 +34,14 @@ const AddTeamMemberModal = ({ teamSlug }: { teamSlug: string }) => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+
+  // check the subscription plan of the user and show a toast message if the user is on free plan
+  useEffect(() => {
+    if (open) {
+      console.log(open);
+      checkTeamsMembershipSubscription(teamSlug);
+    }
+  }, [open]);
 
   // Handle success state
   useEffect(() => {
@@ -56,7 +69,10 @@ const AddTeamMemberModal = ({ teamSlug }: { teamSlug: string }) => {
     <Dialog>
       <DialogTrigger
         render={
-          <Button className="flex items-center gap-2 cursor-pointer">
+          <Button
+            onClick={() => setOpen(true)}
+            className="flex items-center gap-2 cursor-pointer"
+          >
             <Plus /> Add Member
           </Button>
         }
@@ -83,7 +99,13 @@ const AddTeamMemberModal = ({ teamSlug }: { teamSlug: string }) => {
             </div>
           </section>
           <DialogFooter className="">
-            <DialogClose render={<Button variant="outline">Cancel</Button>} />
+            <DialogClose
+              render={
+                <Button onClick={() => setOpen(false)} variant="outline">
+                  Cancel
+                </Button>
+              }
+            />
             <Button
               className="cursor-pointer"
               disabled={isPending}

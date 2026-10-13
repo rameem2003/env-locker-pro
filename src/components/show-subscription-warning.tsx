@@ -18,6 +18,27 @@ const ShowSubscriptionWarning = () => {
         </AlertDescription>
       </Alert>
     );
+  } else if (reason == "members-limit-reached") {
+    return (
+      <Alert variant="destructive">
+        <InfoIcon />
+        <AlertTitle>Your member limit reached</AlertTitle>
+        <AlertDescription>
+          You have reached the maximum number of members allowed for your
+          current plan. Please upgrade to a higher plan to add more members.
+        </AlertDescription>
+      </Alert>
+    );
+  } else if (reason == "subscription-expired") {
+    return (
+      <Alert variant="destructive">
+        <InfoIcon /> <AlertTitle>Your subscription has expired</AlertTitle>
+        <AlertDescription>
+          Your subscription has expired. Please renew your subscription to
+          continue using our services without interruption.
+        </AlertDescription>
+      </Alert>
+    );
   } else if (reason == "project-limit-reached") {
     return (
       <Alert variant="destructive">

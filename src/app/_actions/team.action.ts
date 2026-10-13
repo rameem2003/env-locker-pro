@@ -14,6 +14,75 @@ interface state {
   message: string;
 }
 
+export const checkTeamsMembershipSubscription = async (teamSlug: string) => {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/access");
+  }
+
+  let userId = session.user.id;
+
+  // find the team and check the user is the owner of the team or not
+  const validTeam = await prisma.team.findFirst({
+    where: {
+      slug: teamSlug,
+      team_owner: userId,
+    },
+  });
+
+  if (!validTeam) {
+    redirect("/");
+  }
+
+  // check the subscription plan of the user
+  let plan = await checkSubscription();
+
+  if (plan?.planType == "FREE") {
+    // extract the total limit of teams from the plan
+    const planData = pricePlans.find((d) => d.planType === plan.planType);
+
+    // find the total number of teams the user has
+    let members = await teamMemberList(teamSlug);
+
+    if (members.length >= planData?.memberLimit!) {
+      redirect("/upgrade?reason=members-limit-reached");
+    } else {
+      return {
+        success: true,
+        plan: plan?.planType || "FREE",
+      };
+    }
+  }
+
+  if (plan?.planType === "PRO") {
+    // check the expiry date crossed or not
+    const currentDate = new Date();
+    const expiryDate = plan?.expiredAt;
+
+    // just console it the current date and expiry date
+    console.log({
+      currentDate,
+      expiryDate,
+    });
+
+    if (!expiryDate) {
+      redirect(`/upgrade?reason=subscription-expired`);
+    }
+
+    if (expiryDate && currentDate > expiryDate) {
+      redirect(`/upgrade?reason=subscription-expired`);
+    }
+  }
+
+  return {
+    success: true,
+    plan: plan?.planType || "FREE",
+  };
+};
+
 export const checkUserTeamPlanSubscription = async () => {
   // check the subscription plan of the user
   let plan = await checkSubscription();
@@ -45,6 +114,10 @@ export const checkUserTeamPlanSubscription = async () => {
       currentDate,
       expiryDate,
     });
+
+    if (!expiryDate) {
+      redirect(`/upgrade?reason=subscription-expired`);
+    }
 
     if (expiryDate && currentDate > expiryDate) {
       redirect(`/upgrade?reason=subscription-expired`);
