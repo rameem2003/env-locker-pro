@@ -13,7 +13,7 @@ const page = () => {
 
     if (data.success) {
       if (window) {
-        window.location.href = data.url;
+        window.location.href = data.url!;
       }
     } else {
       alert(data.message);
