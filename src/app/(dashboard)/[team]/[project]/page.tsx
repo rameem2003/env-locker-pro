@@ -15,7 +15,7 @@ const page = async ({
   let data = await params;
   let projectData = await getProject(data.team, data.project);
 
-  // console.log("data", projectData);
+  console.log("data", projectData);
 
   return (
     <main className=" py-3 px-6">

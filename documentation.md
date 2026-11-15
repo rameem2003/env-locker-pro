@@ -238,6 +238,33 @@ ENV Locker uses a **freemium model with a low-cost PRO plan**, supported by a de
 
 ---
 
+## SECTION 4: TEAM CONTRIBUTION
+
+> **Team composition note:** ENV Locker is a **solo-developer project**. There is no second team member. The table below reflects the actual team composition and assigns all development, testing, and presentation responsibilities to the single team leader.
+
+| Team member | Expected responsibilities |
+| --- | --- |
+| **Student 1 (Team Leader)** — Mahmood Hassan Rameem | **Sole developer and project lead.** Responsible for the complete project lifecycle: problem research and requirements; product and database architecture; Prisma schema design and migrations; backend server actions and authorization; encryption at rest and key-management implementation; project RBAC and environment isolation; UI/UX implementation; REST API/CLI foundation; unit, integration, and end-to-end testing; deployment; documentation; and presentation/demo delivery. |
+| **Student 2 (Team Member)** | **Not applicable — solo team.** No second student is enrolled in this project. All responsibilities listed for Student 1 are carried out by the solo developer. If a second member joins later, the intended division would be: Student 1 owns core development and security, while Student 2 supports testing, documentation, and presentation. |
+
+---
+
+## SECTION 5: DECLARATION
+
+We confirm that this proposal represents our team's startup idea. We understand that we are expected to develop a working MVP, maintain project documentation, and present the project as part of **CSE 3292**.
+
+> **Solo team note:** This declaration is made by the sole member of the team. Student 2 is not enrolled in this project; therefore, the second signature line is marked **not applicable**.
+
+**Student 1 signature:** ______________________________
+
+**Student 1 name:** Mahmood Hassan Rameem
+
+**Student 2 signature:** ______________________________ *(N/A — solo team)*
+
+**Submission date:** **10 November 2026**
+
+---
+
 ## Appendix A: Current Project Status (Codebase Analysis)
 
 The existing prototype is a solid foundation. The proposal deliberately builds on what already works rather than replacing it.

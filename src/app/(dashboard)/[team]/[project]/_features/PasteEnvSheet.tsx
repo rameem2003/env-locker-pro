@@ -45,9 +45,9 @@ const PasteEnvSheet = ({
       />
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>New Project</SheetTitle>
+          <SheetTitle>Upload New ENV</SheetTitle>
           <SheetDescription>
-            Create a new project here. Click save when you&apos;re done.
+       Copy & Paste your ENV from your .env* file
           </SheetDescription>
         </SheetHeader>
         <form action={formAction}>

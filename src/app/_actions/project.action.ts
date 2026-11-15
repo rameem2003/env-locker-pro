@@ -9,6 +9,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { checkSubscription } from "./subscription.action";
 import { pricePlans } from "@/lib/price-plan";
+import { decryptData, encryptData } from "@/lib/encryption";
 
 interface state {
   success: boolean;
@@ -247,7 +248,68 @@ export const getProject = async (team: string, project: string) => {
     redirect(`/${team}`);
   }
 
-  return validProject;
+  // console.log(validProject);
+
+  // decrypt the env variables before returning
+  /**
+   * {
+     id: 'd7e41d52-c48b-4788-b134-bbeebf9a6a1f',
+     slug: 'test-810005',
+     name: 'test',
+     description: '',
+     createdAt: 2026-11-15T13:09:21.282Z,
+     updatedAt: 2026-11-15T13:09:21.282Z,
+     team_id: '88f8bf13-9cff-4af1-b1c5-0a61c13493b4',
+     defaultPlan: 'FREE',
+     env_store: [
+       {
+         id: '6931c4f5-bdda-42d4-b10d-2f9dbf2df4a0',
+         value: '{"version":1,"iv":"218268221326dd13df8629d7","authTag":"66ef55129eece445fc64f8ae391e65a0","encryptedData":"efef170a3a64b21510724a51457b43ece6b3fbdce951c99b718852122c943596cf03cdac2870a3435cf767ecb69a26294bca239e8c535442a01e6468664bcc8518ae13c2f68abb0103c03a8d8ae3008619ee179491c287884ecc5ff9235e93e0e93e5b35eda07e99274103ea209d7afeeebe166228dff0daaaf578132b19bc66c6fa9f4ace9a50c67e615775be541857ad2d7d7cf050b09389cfdf3d3844217b68963464d332aaaca8e529e98db8233169d18f13b3409bcddfb109ca92222d0973aa2a6c524b6603523cd80bf8017369c55840a5d53d26f2103d7c3baac1c1396ab12a2cd99a3d90dec6c4500d7ba40a4488edcb4231a21a67f12bfea33b2b66256fb2e7bf923f10cfe84ba97a04fee592e3a6df8011cf853a5ccd5b07ca0cea0e3fdf5a2ab0538078efd3b4aaa10a4f075561f21069"}',
+         project_id: 'd7e41d52-c48b-4788-b134-bbeebf9a6a1f',
+         mode: 'DEV',
+         createdAt: 2026-11-15T13:34:26.639Z,
+         updatedAt: 2026-11-15T13:41:39.196Z
+       }
+     ]
+   }
+   */
+
+  /**
+   * retun the data like this
+   * {
+     id: 'd7e41d52-c48b-4788-b134-bbeebf9a6a1f',
+     slug: 'test-810005',
+     name: 'test',
+     description: '',
+     createdAt: 2026-11-15T13:09:21.282Z,
+     updatedAt: 2026-11-15T13:09:21.282Z,
+     team_id: '88f8bf13-9cff-4af1-b1c5-0a61c13493b4',
+     defaultPlan: 'FREE',
+     env_store: [
+       {
+         id: '6931c4f5-bdda-42d4-b10d-2f9dbf2df4a0',
+         value: '{"version":1,"iv":"218268221326dd13df8629d7","authTag":"66ef55129eece445fc64f8ae391e65a0","encryptedData":"efef170a3a64b21510724a51457b43ece6b3fbdce951c99b718852122c943596cf03cdac2870a3435cf767ecb69a26294bca239e8c535442a01e6468664bcc8518ae13c2f68abb0103c03a8d8ae3008619ee179491c287884ecc5ff9235e93e0e93e5b35eda07e99274103ea209d7afeeebe166228dff0daaaf578132b19bc66c6fa9f4ace9a50c67e615775be541857ad2d7d7cf050b09389cfdf3d3844217b68963464d332aaaca8e529e98db8233169d18f13b3409bcddfb109ca92222d0973aa2a6c524b6603523cd80bf8017369c55840a5d53d26f2103d7c3baac1c1396ab12a2cd99a3d90dec6c4500d7ba40a4488edcb4231a21a67f12bfea33b2b66256fb2e7bf923f10cfe84ba97a04fee592e3a6df8011cf853a5ccd5b07ca0cea0e3fdf5a2ab0538078efd3b4aaa10a4f075561f21069"}',
+         project_id: 'd7e41d52-c48b-4788-b134-bbeebf9a6a1f',
+         mode: 'DEV',
+         createdAt: 2026-11-15T13:34:26.639Z,
+         updatedAt: 2026-11-15T13:41:39.196Z
+       }
+     ]
+   }
+   */
+
+  let decryptedEnvStore = validProject.env_store.map((env) => {
+    let decryptedValue = decryptData(env.value);
+    return {
+      ...env,
+      value: decryptedValue,
+    };
+  });
+
+  return {
+    ...validProject,
+    env_store: decryptedEnvStore,
+  };
 };
 
 export const updateProject = async (
@@ -460,6 +522,9 @@ export const saveEnvVariables = async (
     mode: metaData.envMode,
   });
 
+  // encrypt the env
+  let encryptedText = encryptData(envText);
+
   // check if the env variables already exist for the project and mode
   let existingEnv = validProject.env_store.find(
     (env) => env.mode === metaData.envMode,
@@ -471,13 +536,13 @@ export const saveEnvVariables = async (
         id: existingEnv.id,
       },
       data: {
-        value: envText,
+        value: encryptedText,
       },
     });
   } else {
     await prisma.eNVStore.create({
       data: {
-        value: envText,
+        value: encryptedText,
         project_id: validProject.id,
         mode: metaData.envMode,
       },
@@ -547,19 +612,22 @@ export const updateEnvVariables = async (
   // update the env variables
   let existingEnv = validProject.env_store.find((env) => env.mode === envMode);
 
+  // encrypt the env
+  let encryptedText = encryptData(envText);
+
   if (existingEnv) {
     await prisma.eNVStore.update({
       where: {
         id: existingEnv.id,
       },
       data: {
-        value: envText,
+        value: encryptedText,
       },
     });
   } else {
     await prisma.eNVStore.create({
       data: {
-        value: envText,
+        value: encryptedText,
         project_id: validProject.id,
         mode: envMode,
       },

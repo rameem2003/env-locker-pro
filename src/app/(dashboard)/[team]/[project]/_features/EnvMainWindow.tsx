@@ -143,6 +143,8 @@ const EnvMainWindow = ({
 
     // copy to clipboard
     navigator.clipboard.writeText(envText);
+
+    toast.success("Environment variables copied to clipboard");
   };
 
   // delete the env variable row when the user clicks on the delete button
