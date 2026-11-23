@@ -27,7 +27,9 @@ const EnvMainWindow = ({
   team,
   project,
   projectData,
+  isEditable = false,
 }: {
+  isEditable: boolean;
   team: string;
   project: string;
   projectData: ProjectType;
@@ -189,20 +191,28 @@ const EnvMainWindow = ({
                 <CopyIcon className="mr-2 h-4 w-4" /> Copy
               </Button>
 
-              <PasteEnvSheet team={team} project={project} envMode={envMode} />
+              {isEditable && (
+                <PasteEnvSheet
+                  team={team}
+                  project={project}
+                  envMode={envMode}
+                />
+              )}
 
-              <Button
-                disabled={loading}
-                onClick={saveEnvVariables}
-                className="bg-green-500 hover:bg-green-600 text-white cursor-pointer"
-              >
-                {loading ? (
-                  <RefreshCcw className="mr-2 h-4 w-4 animate-spin" />
-                ) : (
-                  <UploadIcon className="mr-2 h-4 w-4" />
-                )}
-                {loading ? "Saving..." : "Save"}
-              </Button>
+              {isEditable && (
+                <Button
+                  disabled={loading}
+                  onClick={saveEnvVariables}
+                  className="bg-green-500 hover:bg-green-600 text-white cursor-pointer"
+                >
+                  {loading ? (
+                    <RefreshCcw className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <UploadIcon className="mr-2 h-4 w-4" />
+                  )}
+                  {loading ? "Saving..." : "Save"}
+                </Button>
+              )}
             </div>
           </div>
           <Separator className=" bg-gray-200 h-px" />

@@ -241,6 +241,7 @@ export const getProject = async (team: string, project: string) => {
     },
     include: {
       env_store: true,
+      team: true,
     },
   });
 

@@ -3,6 +3,8 @@ import EnvMainWindow from "./_features/EnvMainWindow";
 import { getProject } from "@/app/_actions/project.action";
 import DeleteProjectModal from "@/components/delete-project-modal";
 import EditProjectSheet from "@/components/edit-project-sheet";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
 const page = async ({
   params,
@@ -12,10 +14,15 @@ const page = async ({
     project: string; // Optional array because it's an optional catch-all
   }>;
 }) => {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+  const user = session?.user;
+
   let data = await params;
   let projectData = await getProject(data.team, data.project);
 
-  console.log("data", projectData);
+  // console.log("data", projectData);
 
   return (
     <main className=" py-3 px-6">
@@ -29,20 +36,23 @@ const page = async ({
           </h3>
         </div>
 
-        <div className="flex gap-2">
-          <EditProjectSheet
-            team={data.team}
-            project={projectData.slug}
-            projectName={projectData.name}
-            projectDescription={projectData.description || ""}
-          />
-          <DeleteProjectModal team={data.team} project={projectData.slug} />
-        </div>
+        {user?.id === projectData.team.team_owner && (
+          <div className="flex gap-2">
+            <EditProjectSheet
+              team={data.team}
+              project={projectData.slug}
+              projectName={projectData.name}
+              projectDescription={projectData.description || ""}
+            />
+            <DeleteProjectModal team={data.team} project={projectData.slug} />
+          </div>
+        )}
       </section>
 
       <Separator className=" bg-gray-200 h-px my-4" />
 
       <EnvMainWindow
+        isEditable={user?.id === projectData.team.team_owner}
         team={data.team}
         project={data.project}
         projectData={projectData}
