@@ -27,6 +27,7 @@ export function LoginForm({
   const signIn = async () => {
     const data = await authClient.signIn.social({
       provider: "google",
+      callbackURL: "/console",
     });
   };
 
@@ -106,7 +107,7 @@ export function LoginForm({
         By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
         and <a href="#">Privacy Policy</a>.
       </FieldDescription>
-      <FieldDescription className="px-6 text-center mt-8">
+      <FieldDescription className="px-6 text-center mt-8 hidden">
         Made with ❤️ by{" "}
         <a target="_blank" href="https://rameem.netlify.app/">
           Mahmood Hassan Rameem.{" "}

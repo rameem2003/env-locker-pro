@@ -34,12 +34,12 @@ export function NavProjects() {
   const menuItems = [
     {
       name: "Project",
-      url: `/${params.team}`,
+      url: `/console/${params.team}`,
       icon: <FolderGit />,
     },
     {
       name: "Team Settings",
-      url: `/${params.team}/settings`,
+      url: `/console/${params.team}/settings`,
       icon: <SettingsIcon />,
     },
   ];

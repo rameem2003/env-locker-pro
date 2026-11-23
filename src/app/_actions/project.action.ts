@@ -28,7 +28,7 @@ export const checkUserProjectPlanSubscription = async (team: string) => {
     let projects = await getAllProjects(team);
 
     if (projects.length >= planData?.freeProject!) {
-      redirect(`/upgrade?reason=project-limit-reached`);
+      redirect(`/console/upgrade?reason=project-limit-reached`);
     } else {
       return {
         success: true,
@@ -49,11 +49,11 @@ export const checkUserProjectPlanSubscription = async (team: string) => {
     });
 
     if (!expiryDate) {
-      redirect(`/upgrade?reason=subscription-expired`);
+      redirect(`/console/upgrade?reason=subscription-expired`);
     }
 
     if (expiryDate && currentDate > expiryDate) {
-      redirect(`/upgrade?reason=subscription-expired`);
+      redirect(`/console/upgrade?reason=subscription-expired`);
     }
   }
 
@@ -96,7 +96,7 @@ export const createProject = async (
 
   if (!validTeam) {
     // throw new Error("Invalid Team");
-    redirect("/");
+    redirect("/console");
   }
 
   let validUser = await prisma.teamMember.findFirst({
@@ -108,7 +108,7 @@ export const createProject = async (
 
   if (!validUser) {
     // throw new Error("Unauthorised Accress");
-    redirect("/");
+    redirect("/console");
   }
 
   let rawName = formData.get("name") as string;
@@ -140,8 +140,8 @@ export const createProject = async (
     });
   }
 
-  revalidatePath(`/${team}`);
-  redirect(`/${team}`);
+  revalidatePath(`/console/${team}`);
+  redirect(`/console/${team}`);
 
   return null;
 };
@@ -173,7 +173,7 @@ export const getAllProjects = async (team: string) => {
 
   // console.log("valid team", validTeam);
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   let validUser = await prisma.teamMember.findFirst({
@@ -187,7 +187,7 @@ export const getAllProjects = async (team: string) => {
 
   if (!validUser) {
     // throw new Error("Unauthorised Accress");
-    redirect("/");
+    redirect("/console");
   }
 
   // get all projects
@@ -219,7 +219,7 @@ export const getProject = async (team: string, project: string) => {
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   let validUser = await prisma.teamMember.findFirst({
@@ -230,7 +230,7 @@ export const getProject = async (team: string, project: string) => {
   });
 
   if (!validUser) {
-    redirect("/");
+    redirect("/console");
   }
 
   // find the project
@@ -246,7 +246,7 @@ export const getProject = async (team: string, project: string) => {
   });
 
   if (!validProject) {
-    redirect(`/${team}`);
+    redirect(`/console/${team}`);
   }
 
   // console.log(validProject);
@@ -340,7 +340,7 @@ export const updateProject = async (
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   let validUser = await prisma.teamMember.findFirst({
@@ -392,8 +392,10 @@ export const updateProject = async (
     },
   });
 
-  revalidatePath(`/${metaData.team}/${metaData.project}`);
-  redirect(`/${metaData.team}/${metaData.project}?tab=project-updated-success`);
+  revalidatePath(`/console/${metaData.team}/${metaData.project}`);
+  redirect(
+    `/console/${metaData.team}/${metaData.project}?tab=project-updated-success`,
+  );
 };
 
 export const deleteProject = async (team: string, project: string) => {
@@ -415,7 +417,7 @@ export const deleteProject = async (team: string, project: string) => {
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   let validUser = await prisma.teamMember.findFirst({
@@ -454,8 +456,8 @@ export const deleteProject = async (team: string, project: string) => {
     },
   });
 
-  revalidatePath(`/${team}`);
-  redirect(`/${team}?tab=project-deleted-success`);
+  revalidatePath(`/console/${team}`);
+  redirect(`/console/${team}?tab=project-deleted-success`);
 };
 
 export const saveEnvVariables = async (
@@ -485,7 +487,7 @@ export const saveEnvVariables = async (
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   let validUser = await prisma.teamMember.findFirst({
@@ -496,7 +498,7 @@ export const saveEnvVariables = async (
   });
 
   if (!validUser) {
-    redirect("/");
+    redirect("/console");
   }
 
   // find the project
@@ -511,7 +513,7 @@ export const saveEnvVariables = async (
   });
 
   if (!validProject) {
-    redirect(`/${metaData.team}`);
+    redirect(`/console/${metaData.team}`);
   }
 
   // save the env variables
@@ -550,8 +552,8 @@ export const saveEnvVariables = async (
     });
   }
 
-  revalidatePath(`/${metaData.team}/${metaData.project}`);
-  redirect(`/${metaData.team}/${metaData.project}?tab=env-saved`);
+  revalidatePath(`/console/${metaData.team}/${metaData.project}`);
+  redirect(`/console/${metaData.team}/${metaData.project}?tab=env-saved`);
 
   // return null;
 };
@@ -581,7 +583,7 @@ export const updateEnvVariables = async (
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   let validUser = await prisma.teamMember.findFirst({
@@ -592,7 +594,7 @@ export const updateEnvVariables = async (
   });
 
   if (!validUser) {
-    redirect("/");
+    redirect("/console");
   }
 
   // find the project
@@ -607,7 +609,7 @@ export const updateEnvVariables = async (
   });
 
   if (!validProject) {
-    redirect(`/${team}`);
+    redirect(`/console/${team}`);
   }
 
   // update the env variables
@@ -635,6 +637,6 @@ export const updateEnvVariables = async (
     });
   }
 
-  revalidatePath(`/${team}/${project}`);
+  revalidatePath(`/console/${team}/${project}`);
   // redirect(`/${team}/${project}`);
 };

@@ -21,8 +21,9 @@ import {
 import { ChevronsUpDownIcon, PlusIcon } from "lucide-react";
 import { TeamType } from "@/lib/types";
 import { redirect, useParams } from "next/navigation";
-import NewTeamModal from "@/app/(dashboard)/[team]/_features/NewTeamModal";
+
 import { Skeleton } from "./ui/skeleton";
+import NewTeamModal from "@/app/console/(dashboard)/[team]/_features/NewTeamModal";
 
 const TeamLoadingSkeleton = () => {
   return (
@@ -57,7 +58,7 @@ export function TeamSwitcher({
   let activeTeam = allTeams.find((team) => team.slug === params.team);
 
   const teamRedirect = (slug: string) => {
-    redirect(`/${slug}`);
+    redirect(`/console/${slug}`);
   };
 
   return (

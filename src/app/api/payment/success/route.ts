@@ -17,7 +17,7 @@ export const POST = async (req: NextRequest) => {
 
     await updateSubscriptionStatus(userId);
 
-    const successUrl = new URL("/upgrade/success", req.url);
+    const successUrl = new URL("/console/upgrade/success", req.url);
     successUrl.searchParams.set("tran_id", tran_id);
 
     return NextResponse.redirect(successUrl);

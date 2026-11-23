@@ -13,7 +13,7 @@ export const POST = async (req: NextRequest) => {
       );
     }
 
-    const cancelURL = new URL("/upgrade/cancel", req.url);
+    const cancelURL = new URL("/console/upgrade/cancel", req.url);
     cancelURL.searchParams.set("tran_id", tran_id);
 
     return NextResponse.redirect(cancelURL);

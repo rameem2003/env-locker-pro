@@ -13,7 +13,7 @@ export const POST = async (req: NextRequest) => {
       );
     }
 
-    const failURL = new URL("/upgrade/fail", req.url);
+    const failURL = new URL("/console/upgrade/fail", req.url);
     failURL.searchParams.set("tran_id", tran_id);
 
     return NextResponse.redirect(failURL);

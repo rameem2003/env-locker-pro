@@ -47,7 +47,7 @@ const ProjectCard = ({
 
   return (
     <Card className=" border-l-6 border-accent w-full md:w-[49.5%] flex flex-row items-start justify-between">
-      <Link href={`/${team}/${data.slug}`} className=" w-10/12">
+      <Link href={`/console/${team}/${data.slug}`} className=" w-10/12">
         <div className=" flex items-start justify-between">
           <CardHeader className=" w-full">
             <CardTitle>{data.name}</CardTitle>

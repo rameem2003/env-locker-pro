@@ -34,7 +34,7 @@ export const checkTeamsMembershipSubscription = async (teamSlug: string) => {
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   // check the subscription plan of the user
@@ -69,11 +69,11 @@ export const checkTeamsMembershipSubscription = async (teamSlug: string) => {
     });
 
     if (!expiryDate) {
-      redirect(`/upgrade?reason=subscription-expired`);
+      redirect(`/console/upgrade?reason=subscription-expired`);
     }
 
     if (expiryDate && currentDate > expiryDate) {
-      redirect(`/upgrade?reason=subscription-expired`);
+      redirect(`/console/upgrade?reason=subscription-expired`);
     }
   }
 
@@ -95,7 +95,7 @@ export const checkUserTeamPlanSubscription = async () => {
     let teams = await userTeams();
 
     if (teams.length >= planData?.freeTeam!) {
-      redirect("/upgrade?reason=team-limit-reached");
+      redirect("/console/upgrade?reason=team-limit-reached");
     } else {
       return {
         success: true,
@@ -116,11 +116,11 @@ export const checkUserTeamPlanSubscription = async () => {
     });
 
     if (!expiryDate) {
-      redirect(`/upgrade?reason=subscription-expired`);
+      redirect(`/console/upgrade?reason=subscription-expired`);
     }
 
     if (expiryDate && currentDate > expiryDate) {
-      redirect(`/upgrade?reason=subscription-expired`);
+      redirect(`/console/upgrade?reason=subscription-expired`);
     }
   }
 
@@ -147,7 +147,7 @@ export const goToDashboardDefaultTeam = async () => {
     },
   });
 
-  redirect(`/${defaultTeam?.slug}`);
+  redirect(`/console/${defaultTeam?.slug}`);
 };
 
 export const userTeams = async () => {
@@ -226,7 +226,7 @@ export const teamMemberList = async (teamSlug: string) => {
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   // list of team members and list the logged in member to first position
@@ -272,7 +272,7 @@ export const addNewMemberToTeam = async (
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   // check if the user is on the team as team member
@@ -284,7 +284,7 @@ export const addNewMemberToTeam = async (
   });
 
   if (!teamMember) {
-    redirect("/");
+    redirect("/console");
   }
 
   const email = formData.get("member-email");
@@ -334,8 +334,8 @@ export const addNewMemberToTeam = async (
     },
   });
 
-  revalidatePath(`/${teamSlug}/settings`);
-  redirect(`/${teamSlug}/settings?tab=member-added-success`);
+  revalidatePath(`/console/${teamSlug}/settings`);
+  redirect(`/console/${teamSlug}/settings?tab=member-added-success`);
 };
 
 export const removeMemberFromTeam = async (
@@ -461,9 +461,9 @@ export const createTeam = async (prev: null, formData: FormData) => {
   // Create a new team for the user
 
   // revalidate the team page to reflect the new team
-  revalidatePath(`/${slug}`);
+  revalidatePath(`/console/${slug}`);
   // Redirect to the new team's dashboard
-  redirect(`/${slug}`);
+  redirect(`/console/${slug}`);
 };
 
 export const checkTeamIsValid = async (teamSlug: string) => {
@@ -486,7 +486,7 @@ export const checkTeamIsValid = async (teamSlug: string) => {
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   const team = await prisma.teamMember.findFirst({
@@ -497,7 +497,7 @@ export const checkTeamIsValid = async (teamSlug: string) => {
   });
 
   if (!team) {
-    redirect("/");
+    redirect("/console");
   }
 
   return validTeam;
@@ -526,12 +526,12 @@ export const updateTeamName = async (
   });
 
   if (!validTeam) {
-    redirect("/");
+    redirect("/console");
   }
 
   // check if the user is the owner of the team
   if (validTeam.team_owner !== userId) {
-    redirect("/");
+    redirect("/console");
   }
 
   const newName = formData.get("name");
@@ -560,7 +560,7 @@ export const updateTeamName = async (
   //   message: "Team name updated successfully",
   // };
 
-  revalidatePath(`/${teamSlug}/settings`);
+  revalidatePath(`/console/${teamSlug}/settings`);
   // redirect(`/${teamSlug}/settings?updated=success`);
-  redirect(`/${teamSlug}/settings?tab=team-name-updated`);
+  redirect(`/console/${teamSlug}/settings?tab=team-name-updated`);
 };
