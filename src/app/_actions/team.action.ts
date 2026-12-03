@@ -48,7 +48,7 @@ export const checkTeamsMembershipSubscription = async (teamSlug: string) => {
     let members = await teamMemberList(teamSlug);
 
     if (members.length >= planData?.memberLimit!) {
-      redirect("/upgrade?reason=members-limit-reached");
+      redirect("/console/upgrade?reason=members-limit-reached");
     } else {
       return {
         success: true,
