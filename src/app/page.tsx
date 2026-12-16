@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { pricePlans } from "@/lib/price-plan";
+import InstallPWA from "@/components/install-pwa";
 
 const features = [
   {
@@ -89,7 +90,7 @@ export default function Home() {
           </Link>
           <Link
             href="/console"
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
+            className="inline-flex h-10 items-center gap-2 bg-primary px-4 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
           >
             Open your locker <ArrowRight className="size-3.5" />
           </Link>
@@ -113,19 +114,24 @@ export default function Home() {
             Keep project secrets organized, environments separate, and teammates
             on the same page.
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/console"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
-            >
-              Get started <ArrowRight className="size-4" />
-            </Link>
-            <a
-              href="#workflow"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border px-6 text-xs font-semibold uppercase tracking-widest text-foreground transition hover:bg-card"
-            >
-              See how it works <ChevronRight className="size-4" />
-            </a>
+          <div className="mt-9 flex flex-col md:flex-row gap-3 ">
+            <div className="flex flex-row gap-3   w-full md:w-8/12">
+              <Link
+                href="/console"
+                className="inline-flex items-center justify-center gap-2 bg-primary w-1/2 py-2 px-3 md:py-0  text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
+              >
+                Get started <ArrowRight className="size-4" />
+              </Link>
+              <a
+                href="#workflow"
+                className="inline-flex items-center justify-center gap-2 border border-border w-1/2 py-2 px-3 md:py-0  text-xs font-semibold uppercase tracking-widest text-foreground transition hover:bg-card"
+              >
+                See how it works <ChevronRight className="size-4" />
+              </a>
+            </div>
+            <div className=" w-full md:w-4/12">
+              <InstallPWA />
+            </div>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-2">
@@ -265,10 +271,10 @@ export default function Home() {
           {features.map(({ icon: Icon, number, title, description }) => (
             <article
               key={number}
-              className="group rounded-lg border border-border bg-card/50 p-6 transition hover:border-foreground/20 hover:bg-card sm:p-7"
+              className="group  border border-border bg-card/50 p-6 transition hover:border-foreground/20 hover:bg-card sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex size-10 items-center justify-center rounded-md border border-border bg-background">
+                <span className="flex size-10 items-center justify-center border border-border bg-background">
                   <Icon className="size-4 text-muted-foreground" />
                 </span>
                 <span className="font-mono text-xs text-muted-foreground/60">
@@ -330,7 +336,7 @@ export default function Home() {
             ].map(([number, title, text]) => (
               <div
                 key={number}
-                className="flex gap-4 rounded-lg border border-border bg-background/70 p-4 sm:p-5"
+                className="flex gap-4 border border-border bg-background/70 p-4 sm:p-5"
               >
                 <span className="pt-0.5 font-mono text-xs text-muted-foreground">
                   {number}
@@ -365,22 +371,26 @@ export default function Home() {
             {pricePlans.map((plan) => (
               <article
                 key={plan.planType}
-                className={`relative flex flex-col rounded-lg border bg-background p-6 sm:p-8 ${
+                className={`relative flex flex-col  border bg-background p-6 sm:p-8 ${
                   plan.popular
                     ? "border-emerald-400/30 shadow-lg shadow-emerald-950/10"
                     : "border-border"
                 }`}
               >
                 {plan.popular && (
-                  <span className="absolute -top-3 right-6 rounded-full bg-emerald-400 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-black">
+                  <span className="absolute -top-3 right-6  bg-emerald-400 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-black">
                     Popular
                   </span>
                 )}
-                <p className={`text-[11px] font-semibold uppercase tracking-[0.18em] ${plan.popular ? "text-emerald-300" : "text-muted-foreground"}`}>
+                <p
+                  className={`text-[11px] font-semibold uppercase tracking-[0.18em] ${plan.popular ? "text-emerald-300" : "text-muted-foreground"}`}
+                >
                   {plan.planType} · {plan.title}
                 </p>
                 <h3 className="mt-2 font-heading text-2xl">{plan.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{plan.description}</p>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {plan.description}
+                </p>
                 <p className="mt-8">
                   <span className="font-heading text-5xl">{plan.price}</span>
                   <span className="ml-2 text-sm text-muted-foreground">
@@ -397,13 +407,15 @@ export default function Home() {
                 </ul>
                 <Link
                   href="/access"
-                  className={`mt-8 inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-xs font-semibold uppercase tracking-widest transition ${
+                  className={`mt-8 inline-flex h-11 items-center justify-center gap-2 px-5 text-xs font-semibold uppercase tracking-widest transition ${
                     plan.popular
                       ? "bg-primary text-primary-foreground hover:opacity-85"
                       : "border border-border hover:bg-card"
                   }`}
                 >
-                  {plan.planType === "FREE" ? "Start for free" : `Choose ${plan.planName}`}
+                  {plan.planType === "FREE"
+                    ? "Start for free"
+                    : `Choose ${plan.planName}`}
                   <ArrowRight className="size-4" />
                 </Link>
               </article>
@@ -416,11 +428,11 @@ export default function Home() {
         id="principles"
         className="mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:px-12 lg:py-28"
       >
-        <div className="relative overflow-hidden rounded-xl border border-border bg-card px-7 py-12 sm:px-12 sm:py-16 lg:px-16">
+        <div className="relative overflow-hidden border border-border bg-card px-7 py-12 sm:px-12 sm:py-16 lg:px-16">
           <div className="pointer-events-none absolute -right-24 -top-40 size-96 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.07),transparent_68%)]" />
           <div className="relative grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
             <div className="max-w-2xl">
-              <div className="flex size-10 items-center justify-center rounded-md border border-border bg-background">
+              <div className="flex size-10 items-center justify-center  border border-border bg-background">
                 <ShieldCheck className="size-4" />
               </div>
               <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
@@ -437,7 +449,7 @@ export default function Home() {
             </div>
             <Link
               href="/console"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
+              className="inline-flex h-11 items-center justify-center gap-2  bg-primary px-5 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
             >
               Get started <ArrowRight className="size-4" />
             </Link>
@@ -456,7 +468,7 @@ export default function Home() {
           </Link>
           <p>One secure home for the environment variables behind your apps.</p>
           <a
-            href="https://github.com/rameem2003"
+            href="https://rolstudiobangladesh.vercel.app/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 transition hover:text-foreground"

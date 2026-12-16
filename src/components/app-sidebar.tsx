@@ -14,6 +14,7 @@ import {
 import { othersTeamsList, userTeams } from "@/app/_actions/team.action";
 import CurrentPlan from "./current-plan";
 import { checkSubscription } from "@/app/_actions/subscription.action";
+import InstallPWA from "./install-pwa";
 
 export async function AppSidebar({
   ...props
@@ -39,6 +40,7 @@ export async function AppSidebar({
         <NavProjects />
       </SidebarContent>
       <SidebarFooter>
+        <InstallPWA />
         <NavUser subscriptionStatus={subscription} />
       </SidebarFooter>
       <SidebarRail />
