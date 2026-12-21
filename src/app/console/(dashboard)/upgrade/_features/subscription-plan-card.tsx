@@ -12,13 +12,13 @@ const SubscriptionPlanCard = ({
   onClick: (type: "FREE" | "PRO" | "ENTERPRISE") => void;
 }) => {
   const cardClass = plan.popular
-    ? "relative flex w-full flex-col rounded-lg border border-emerald-400/30 bg-background p-6 shadow-lg shadow-emerald-950/10 sm:p-8"
-    : "flex w-full flex-col rounded-lg border border-border bg-background p-6 sm:p-8";
+    ? "relative flex w-full flex-col border border-emerald-400/30 bg-background p-6 shadow-lg shadow-emerald-950/10 sm:p-8"
+    : "flex w-full flex-col border border-border bg-background p-6 sm:p-8";
 
   return (
     <article className={cardClass}>
       {plan.popular && (
-        <span className="absolute -top-3 right-6 rounded-full bg-emerald-400 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-black">
+        <span className="absolute -top-3 right-6 bg-emerald-400 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-black">
           Popular
         </span>
       )}
@@ -54,7 +54,7 @@ const SubscriptionPlanCard = ({
       {plan.planType === "FREE" ? (
         <Link
           href="/console"
-          className="mt-8 inline-flex h-11 items-center justify-center rounded-md border border-border px-5 text-xs font-semibold uppercase tracking-widest transition hover:bg-card"
+          className="mt-8 inline-flex h-11 items-center justify-center border border-border px-5 text-xs font-semibold uppercase tracking-widest transition hover:bg-card"
         >
           Start for free
         </Link>
@@ -64,7 +64,7 @@ const SubscriptionPlanCard = ({
           onClick={() =>
             onClick(plan.planType as "FREE" | "PRO" | "ENTERPRISE")
           }
-          className="mt-8 cursor-pointer inline-flex h-11 w-full items-center justify-center rounded-md bg-primary px-5 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
+          className="mt-8 cursor-pointer inline-flex h-11 w-full items-center justify-center bg-primary px-5 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
         >
           Upgrade to PRO
         </button>

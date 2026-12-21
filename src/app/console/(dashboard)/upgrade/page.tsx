@@ -3,6 +3,7 @@ import { perchaseSubscription } from "@/app/_actions/subscription.action";
 import ShowSubscriptionWarning from "@/components/show-subscription-warning";
 import { pricePlans } from "@/lib/price-plan";
 import SubscriptionPlanCard from "./_features/subscription-plan-card";
+import { Suspense } from "react";
 
 const page = () => {
   const handlePerchaseSubscription = async (
@@ -35,7 +36,9 @@ const page = () => {
           </p>
         </section>
 
-        <ShowSubscriptionWarning />
+        <Suspense fallback={null}>
+          <ShowSubscriptionWarning />
+        </Suspense>
 
         <section className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
           {pricePlans.map((p, i) => (
