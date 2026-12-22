@@ -6,7 +6,7 @@ const page = () => {
   // go to dashboard after 5 seconds
   useEffect(() => {
     const timer = setTimeout(() => {
-      window.location.href = "/";
+      window.location.href = "/console";
     }, 3000);
 
     return () => clearTimeout(timer);

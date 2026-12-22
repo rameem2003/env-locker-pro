@@ -20,7 +20,7 @@ export const POST = async (req: NextRequest) => {
     const successUrl = new URL("/console/upgrade/success", req.url);
     successUrl.searchParams.set("tran_id", tran_id);
 
-    return NextResponse.redirect(successUrl);
+    return NextResponse.redirect(successUrl, { status: 303 });
   } catch (error) {
     console.error("Error in /api/payment/success:", error);
     return NextResponse.json(

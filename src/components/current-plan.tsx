@@ -5,8 +5,10 @@ import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import Link from "next/link";
 import { SparklesIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const CurrentPlan = ({ data }: { data: SubscriptionType | null }) => {
+  const router = useRouter();
   const [expire, setExpire] = useState(false);
 
   useEffect(() => {
@@ -32,7 +34,10 @@ const CurrentPlan = ({ data }: { data: SubscriptionType | null }) => {
         <p className="text-xs text-orange-500">
           Upgrade to a premium plan for enhanced features and benefits.
         </p>
-        <Button className="bg-orange-500 hover:bg-orange-600  text-black rounded-md mt-0">
+        <Button
+          onClick={() => router.push("/console/upgrade")}
+          className="bg-orange-500 hover:bg-orange-600 cursor-pointer  text-black rounded-md mt-0"
+        >
           Upgrade to PRO
         </Button>
       </Card>
