@@ -86,7 +86,7 @@ export default function Home() {
             href="/access"
             className="hidden px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground sm:block"
           >
-            Sign in
+            SignIn
           </Link>
           <Link
             href="/console"
