@@ -8,12 +8,14 @@ const EnvRow = ({
   index,
   field,
   value,
+  isEditable = false,
   onChange,
   onDelete,
 }: {
   index: number;
   field: string;
   value: string;
+  isEditable: boolean;
   onChange: (index: number, field: "key" | "value", value: string) => void;
   onDelete: (index: number) => void;
 }) => {
@@ -48,13 +50,15 @@ const EnvRow = ({
             <EyeOff className=" h-4 w-4" />
           )}
         </Button>
-        <Button
-          className="cursor-pointer"
-          onClick={() => onDelete(index)}
-          variant={"destructive"}
-        >
-          <TrashIcon className=" h-4 w-4" />
-        </Button>
+        {isEditable && (
+          <Button
+            className="cursor-pointer"
+            onClick={() => onDelete(index)}
+            variant={"destructive"}
+          >
+            <TrashIcon className=" h-4 w-4" />
+          </Button>
+        )}
       </div>
     </div>
   );

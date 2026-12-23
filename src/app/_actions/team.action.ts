@@ -393,8 +393,8 @@ export const removeMemberFromTeam = async (
     },
   });
 
-  revalidatePath(`/${teamSlug}/settings`);
-  redirect(`/${teamSlug}/settings?tab=member-removed-success`);
+  revalidatePath(`/console/${teamSlug}/settings`);
+  redirect(`/console/${teamSlug}/settings?tab=member-removed-success`);
 };
 
 export const createTeam = async (prev: null, formData: FormData) => {

@@ -16,6 +16,7 @@ import {
 import { FaGithub } from "react-icons/fa";
 import { pricePlans } from "@/lib/price-plan";
 import InstallPWA from "@/components/install-pwa";
+import HomePageMenu from "@/components/HomePageSideMenu";
 
 const features = [
   {
@@ -65,7 +66,7 @@ export default function Home() {
           </span>
         </Link>
         <nav
-          className="hidden items-center gap-8 text-sm text-muted-foreground md:flex"
+          className="hidden items-center gap-8 text-sm text-muted-foreground lg:flex"
           aria-label="Main navigation"
         >
           <a className="transition hover:text-foreground" href="#features">
@@ -84,16 +85,19 @@ export default function Home() {
         <div className="flex items-center gap-3">
           <Link
             href="/access"
-            className="hidden px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground sm:block"
+            className="block px-3 py-2 text-sm text-white font-semibold transition hover:text-foreground"
           >
             SignIn
           </Link>
           <Link
             href="/console"
-            className="inline-flex h-10 items-center gap-2 bg-primary px-4 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
+            className="hidden lg:inline-flex h-10 items-center gap-2 bg-primary px-4 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
           >
             Open your locker <ArrowRight className="size-3.5" />
           </Link>
+          <div className="block lg:hidden">
+            <HomePageMenu />
+          </div>
         </div>
       </header>
 
@@ -118,13 +122,13 @@ export default function Home() {
             <div className="flex flex-row gap-3   w-full md:w-8/12">
               <Link
                 href="/console"
-                className="inline-flex items-center justify-center gap-2 bg-primary w-1/2 py-2 px-3 md:py-0  text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
+                className="inline-flex items-center justify-center gap-2 bg-primary w-1/2 py-3 px-3  text-xs font-semibold uppercase tracking-widest text-primary-foreground transition hover:opacity-85"
               >
                 Get started <ArrowRight className="size-4" />
               </Link>
               <a
                 href="#workflow"
-                className="inline-flex items-center justify-center gap-2 border border-border w-1/2 py-2 px-3 md:py-0  text-xs font-semibold uppercase tracking-widest text-foreground transition hover:bg-card"
+                className="inline-flex items-center justify-center gap-2 border border-border w-1/2 py-3 px-3  text-xs font-semibold uppercase tracking-widest text-foreground transition hover:bg-card"
               >
                 See how it works <ChevronRight className="size-4" />
               </a>
@@ -205,7 +209,7 @@ export default function Home() {
                     <button
                       type="button"
                       aria-label={`Copy ${key}`}
-                      className="rounded p-1.5 text-muted-foreground transition hover:bg-secondary hover:text-foreground"
+                      className="rounded p-1.5 text-muted-foreground transition "
                     >
                       <Copy className="size-3.5" />
                     </button>
@@ -415,7 +419,7 @@ export default function Home() {
                 >
                   {plan.planType === "FREE"
                     ? "Start for free"
-                    : `Choose ${plan.planName}`}
+                    : `Sign up for ${plan.planType}`}
                   <ArrowRight className="size-4" />
                 </Link>
               </article>

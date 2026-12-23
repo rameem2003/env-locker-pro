@@ -221,7 +221,19 @@ const EnvMainWindow = ({
         {envArray.length === 0 ? (
           <CardContent>
             <Card className=" py-10 flex items-center justify-center">
-              <PasteEnvSheet team={team} project={project} envMode={envMode} />
+              {isEditable ? (
+                <PasteEnvSheet
+                  team={team}
+                  project={project}
+                  envMode={envMode}
+                />
+              ) : (
+                // soon the workspace owner will be add env variables
+
+                <p className=" capitalize">
+                  soon the workspace owner will be add env variables
+                </p>
+              )}
             </Card>
           </CardContent>
         ) : (
@@ -248,6 +260,7 @@ const EnvMainWindow = ({
                 field={env.key}
                 value={env.value}
                 index={index}
+                isEditable={isEditable}
                 onChange={handleEnvChange}
                 onDelete={deleteEnvRow}
               />
