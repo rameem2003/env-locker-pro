@@ -17,16 +17,18 @@ const KEY = Buffer.from(ENCRYPTION_KEY, "hex");
  */
 export const encryptData = (text: string): string => {
   // Generate a unique IV for every encryption
-  const iv = randomBytes(12);
+  const iv = randomBytes(12); // AES-GCM recommends a 12-byte IV for optimal security and performance
+  // what is IV
+  // An Initialization Vector (IV) is a random or pseudo-random value used in cryptographic algorithms to ensure that the same plaintext will encrypt to different ciphertexts each time it is encrypted. In the context of AES-GCM (Galois/Counter Mode), the IV is crucial for maintaining security, as it prevents patterns from emerging in the ciphertext when the same plaintext is encrypted multiple times. The IV should be unique for each encryption operation and does not need to be kept secret; it can be transmitted along with the ciphertext.
 
-  const cipher = createCipheriv(ALGORITHM, KEY, iv);
+  const cipher = createCipheriv(ALGORITHM, KEY, iv); // Create a cipher instance with the specified algorithm, key, and IV
 
   const encrypted = Buffer.concat([
     cipher.update(text, "utf8"),
     cipher.final(),
   ]);
 
-  const authTag = cipher.getAuthTag();
+  const authTag = cipher.getAuthTag(); // Get the authentication tag generated during encryption, which is used to verify the integrity and authenticity of the encrypted data during decryption
 
   return JSON.stringify({
     version: 1,
